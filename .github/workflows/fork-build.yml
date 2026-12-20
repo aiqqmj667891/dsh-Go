@@ -103,10 +103,10 @@ jobs:
       - name: Copy her seed into the APK
         run: |
           mkdir -p app/android/app/src/main/assets
-          cp her-seed/her-seed.tar.gz app/android/app/src/main/assets/her-seed.tar.gz
-          test -s app/android/app/src/main/assets/her-seed.tar.gz
+          gunzip -c her-seed/her-seed.tar.gz > app/android/app/src/main/assets/her-seed.tar
+          test -s app/android/app/src/main/assets/her-seed.tar
       - name: Build side-by-side APK
-        run: bash tooling/build-apk.sh --side --no-star --build-name 2.1.2-her.7
+        run: bash tooling/build-apk.sh --side --no-star --build-name 2.1.2-her.8
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
