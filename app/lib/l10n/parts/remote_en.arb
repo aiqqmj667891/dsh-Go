@@ -672,5 +672,25 @@
   "remoteSshModeAgentHostHelp": "No DSH needed — requires Node 22+ on the host; manages agents automatically and can join Hive",
   "remoteSshAgentHostFooter": "Only requires Node 22+ on the host — installs the lightweight agent host on first connect.",
   "remoteSshJoinHive": "Join Hive automatically",
-  "remoteSshJoinHiveHelp": "Schedule this host’s agents in Hive directly without switching hosts"
+  "remoteSshJoinHiveHelp": "Schedule this host’s agents in Hive directly without switching hosts",
+  "remoteRemoveHost": "Remove host",
+  "remoteRemoveHostTitle": "Remove “{name}”?",
+  "@remoteRemoveHostTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteRemoveHostBody": "This revokes authorization between this device and the host without affecting other devices on your account. You can re-pair or sign in again later.",
+  "remoteHostRemoved": "Removed “{name}”",
+  "@remoteHostRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteErrRemoveHostUnsupported": "This server does not support removing hosts directly yet. Manage it in the web console.",
+  "remoteOpenConsoleShort": "Web console"
 }

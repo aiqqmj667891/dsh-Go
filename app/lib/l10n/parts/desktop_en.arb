@@ -176,7 +176,7 @@
   "desktopPhoneStepsTitle": "Pair in three steps",
   "desktopPhoneStep1": "Open DSH Go on your phone and go to Devices",
   "desktopPhoneStep2": "Tap Scan and point the camera at the QR code",
-  "desktopPhoneStep3": "Connects directly on LAN and falls back to encrypted relay away from home",
+  "desktopPhoneStep3": "Instant connection on the same LAN; enable Self-hosted relay or DSH Remote under Devices for remote access",
   "desktopFirewallAllowed": "LAN inbound rule is allowed",
   "desktopReadyCardAgents": "Local agents",
   "desktopReadyCardAgentsNone": "Install anytime from Agents",
@@ -244,5 +244,8 @@
   "desktopSshHint": "Connect directly to your own servers — no relay or DSH required",
   "desktopSshLeaveHive": "Leave Hive",
   "desktopSshHiveEnabled": "Hive enabled",
-  "desktopSshHiveUnverified": "Fingerprint unverified"
+  "desktopSshHiveUnverified": "Fingerprint unverified",
+  "desktopPairScopeLanOnly": "LAN-only QR · Enable Self-hosted relay or DSH Remote on the right for remote access",
+  "desktopPairScopeRelay": "Includes self-hosted relay · Cross-network ready",
+  "desktopPairScopeLanWithRemote": "LAN QR · Cross-network active via DSH Remote"
 }

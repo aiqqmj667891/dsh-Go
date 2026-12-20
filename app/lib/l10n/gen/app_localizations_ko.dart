@@ -10900,6 +10900,34 @@ class L10nKo extends L10n {
   String get computerRelayTokenLabel => '릴레이 액세스 토큰 (선택)';
 
   @override
+  String get computerScopeLanOnly => 'LAN 전용';
+
+  @override
+  String get computerScopeCrossNetwork => '원격 지원';
+
+  @override
+  String get computerScopeRelay => '자체 릴레이';
+
+  @override
+  String get computerPairScope => '연결 범위';
+
+  @override
+  String get computerPairLanOnlyHint =>
+      '이 QR 코드는 같은 LAN에서만 연결됩니다. 모바일 네트워크 등 외부에서 접속하려면 PC의 ‘기기’에서 자체 릴레이(로그인 불필요)를 켜거나 DSH Remote에 로그인하세요.';
+
+  @override
+  String get computerPairRelayCrossNetHint => '같은 LAN에서는 직접 연결되고, 외부 네트워크에서는 암호화된 자체 릴레이로 자동 전환됩니다.';
+
+  @override
+  String get computerSectionLanOnlyFooter =>
+      '‘LAN 전용’ 컴퓨터는 휴대폰과 같은 Wi-Fi가 필요합니다. 외부에서 접속하려면 PC의 ‘기기’에서 자체 릴레이(로그인 불필요)나 DSH Remote를 켜거나 오른쪽 설정에서 릴레이 주소를 입력하세요.';
+
+  @override
+  String computerPairedLanOnlyNotice(String name) {
+    return '‘$name’ 연결됨(LAN 전용) · 외부 접속은 PC에서 자체 릴레이 또는 DSH Remote를 켜세요';
+  }
+
+  @override
   String get desktopChats => '채팅';
 
   @override
@@ -11306,7 +11334,7 @@ class L10nKo extends L10n {
   String get desktopPhoneStep2 => '스캔을 눌러 왼쪽 QR 코드를 비추세요';
 
   @override
-  String get desktopPhoneStep3 => '같은 LAN에서는 직접 연결되고 외출 시 암호화 릴레이로 자동 전환됩니다';
+  String get desktopPhoneStep3 => '같은 LAN에서는 바로 연결되며, 외부 접속은 ‘기기’에서 자체 릴레이나 DSH Remote를 켜면 됩니다';
 
   @override
   String get desktopFirewallAllowed => 'LAN 인바운드 규칙이 허용되었습니다';
@@ -11496,6 +11524,15 @@ class L10nKo extends L10n {
 
   @override
   String get desktopSshHiveUnverified => '지문 미확인';
+
+  @override
+  String get desktopPairScopeLanOnly => 'LAN 전용 QR · 오른쪽에서 자체 릴레이 또는 DSH Remote를 켜면 원격 연결 가능';
+
+  @override
+  String get desktopPairScopeRelay => '자체 릴레이 포함 · 원격 연결 지원';
+
+  @override
+  String get desktopPairScopeLanWithRemote => 'LAN QR · DSH Remote로 원격 연결 활성화됨';
 
   @override
   String get desktopWindowTrayHardwareRender => '하드웨어 렌더링으로 복원 후 다시 시작';
@@ -25683,6 +25720,28 @@ class L10nKo extends L10n {
 
   @override
   String get remoteSshJoinHiveHelp => '호스트를 전환하지 않고도 하이브에서 이 호스트의 에이전트를 바로 호출할 수 있어요';
+
+  @override
+  String get remoteRemoveHost => '호스트 제거';
+
+  @override
+  String remoteRemoveHostTitle(String name) {
+    return '‘$name’을(를) 제거할까요?';
+  }
+
+  @override
+  String get remoteRemoveHostBody => '이 기기와 호스트 간의 연결 권한을 해제합니다. 계정의 다른 기기에는 영향을 주지 않습니다. 다시 연결하려면 재페어링하거나 로그인하세요.';
+
+  @override
+  String remoteHostRemoved(String name) {
+    return '‘$name’을(를) 제거했습니다';
+  }
+
+  @override
+  String get remoteErrRemoveHostUnsupported => '이 서버는 아직 호스트 직접 제거를 지원하지 않습니다. 웹 콘솔에서 관리해 주세요.';
+
+  @override
+  String get remoteOpenConsoleShort => '웹 콘솔';
 
   @override
   String get remotePairEntry => 'QR 코드로 컴퓨터 페어링';

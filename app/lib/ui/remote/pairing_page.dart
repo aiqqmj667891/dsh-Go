@@ -22,6 +22,7 @@ import '../../state/android_features.dart' show operatingSystemProvider;
 import '../../state/computers_state.dart' show PairedComputer;
 import '../../state/hosts_state.dart';
 import '../../state/remote_pairing_state.dart';
+import '../../state/unified_hosts.dart';
 import '../account/account_widgets.dart' show AccountTile;
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
@@ -93,6 +94,12 @@ class _RemotePairingPageState extends ConsumerState<RemotePairingPage> {
     _finishing = true;
     setState(() => _switchFailed = false);
     final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final relayHosts = ref.read(relayAccountProvider).value?.signedIn == true
+        ? ref.read(relayAccountProvider).value!.hosts
+        : const <RelayHost>[];
+    final lanOnly = !computerHasCrossNetwork(computer, matchingRelay: matchingRelayHost(computer, relayHosts));
+    final lanNotice = context.l10n.computerPairedLanOnlyNotice(computer.name);
     var ok = false;
     try {
       ok = await activateHost(context, ref, HostRef.computer(computer.id));
@@ -102,7 +109,15 @@ class _RemotePairingPageState extends ConsumerState<RemotePairingPage> {
       _finishing = false;
     }
     if (ok) {
-      if (navigator.mounted) navigator.pop();
+      if (navigator.mounted) {
+        final popped = navigator.canPop();
+        navigator.pop();
+        if (popped && lanOnly) {
+          messenger
+            ?..hideCurrentSnackBar()
+            ..showSnackBar(SnackBar(content: Text(lanNotice)));
+        }
+      }
     } else if (mounted) {
       setState(() => _switchFailed = true);
     }
@@ -381,8 +396,16 @@ class _ConfirmStep extends ConsumerWidget {
                 if (computerLink.addresses.isNotEmpty)
                   fact(l10n.computerPairAddress, computerLink.addresses.join('\n')),
                 if (computerLink.relay != null) fact(l10n.computerPairRelay, computerLink.relay!),
-              ] else
+                fact(
+                  l10n.computerPairScope,
+                  computerLink.relay != null
+                      ? '${l10n.computerScopeCrossNetwork} · ${l10n.computerScopeRelay}'
+                      : l10n.computerScopeLanOnly,
+                ),
+              ] else ...[
                 fact(l10n.remotePairServer, offer.server),
+                fact(l10n.computerPairScope, '${l10n.computerScopeCrossNetwork} · DSH Remote'),
+              ],
               const SizedBox(height: 2),
               if (!computer) ...[
                 Text(
@@ -401,6 +424,40 @@ class _ConfirmStep extends ConsumerWidget {
                     // Four groups a line: the same rows the computer shows, read one by one.
                     _fingerprintLines(offer.fingerprint),
                     style: AppType.mono(size: 13, color: colors.codeWellFg, height: 1.6),
+                  ),
+                ),
+                const SizedBox(height: 10),
+              ] else ...[
+                Container(
+                  key: const ValueKey('pairing-computer-scope-note'),
+                  width: double.infinity,
+                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                  decoration: ShapeDecoration(
+                    color: colors.codeWellBg,
+                    shape: Squircle.border(AppShape.md, side: BorderSide(color: colors.codeWellBorder, width: 0.5)),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(top: 1.5),
+                        child: Icon(
+                          link!.relay != null ? AppIcons.pathRelay : AppIcons.pathLan,
+                          size: 15,
+                          color: link!.relay != null ? theme.colorScheme.primary : colors.textTertiary,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          link!.relay != null ? l10n.computerPairRelayCrossNetHint : l10n.computerPairLanOnlyHint,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                            height: 1.45,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 10),

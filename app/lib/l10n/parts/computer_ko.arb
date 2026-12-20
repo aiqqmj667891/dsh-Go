@@ -36,5 +36,13 @@
   "computerPairErrRelayUnreachable": "이 컴퓨터에 연결할 수 없어요. 온라인 상태이고 릴레이 서비스에 연결 가능한지 확인해 주세요.",
   "computerRelayUrlLabel": "자체 릴레이 URL (선택)",
   "computerRelayUrlHelp": "비워 두면 LAN만 사용해요 — 로그인 불필요, DSH Remote와 무관해요",
-  "computerRelayTokenLabel": "릴레이 액세스 토큰 (선택)"
+  "computerRelayTokenLabel": "릴레이 액세스 토큰 (선택)",
+  "computerScopeLanOnly": "LAN 전용",
+  "computerScopeCrossNetwork": "원격 지원",
+  "computerScopeRelay": "자체 릴레이",
+  "computerPairScope": "연결 범위",
+  "computerPairLanOnlyHint": "이 QR 코드는 같은 LAN에서만 연결됩니다. 모바일 네트워크 등 외부에서 접속하려면 PC의 ‘기기’에서 자체 릴레이(로그인 불필요)를 켜거나 DSH Remote에 로그인하세요.",
+  "computerPairRelayCrossNetHint": "같은 LAN에서는 직접 연결되고, 외부 네트워크에서는 암호화된 자체 릴레이로 자동 전환됩니다.",
+  "computerSectionLanOnlyFooter": "‘LAN 전용’ 컴퓨터는 휴대폰과 같은 Wi-Fi가 필요합니다. 외부에서 접속하려면 PC의 ‘기기’에서 자체 릴레이(로그인 불필요)나 DSH Remote를 켜거나 오른쪽 설정에서 릴레이 주소를 입력하세요.",
+  "computerPairedLanOnlyNotice": "‘{name}’ 연결됨(LAN 전용) · 외부 접속은 PC에서 자체 릴레이 또는 DSH Remote를 켜세요"
 }

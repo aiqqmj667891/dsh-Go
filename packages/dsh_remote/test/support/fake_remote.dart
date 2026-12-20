@@ -163,6 +163,8 @@ class FakeRemoteServer {
   Future<void> Function()? beforeRefreshResponse;
   Future<void> Function()? beforeRevokeResponse;
   bool failNextRevoke = false;
+  bool supportMembershipDelete = true;
+  final Set<String> revokedMemberships = {};
   bool failNextRefresh = false;
   bool dropNextHandshake = false;
   final responses = <({String method, String path, int status})>[];
@@ -382,14 +384,30 @@ class FakeRemoteServer {
       source.revoked = true;
       return json(200, {'status': 'revoked'});
     }
+    final membershipMatch = RegExp(r'^/api/v1/device-memberships/([^/]+)$').firstMatch(path);
+    if (request.method == 'DELETE' && membershipMatch != null) {
+      if (!supportMembershipDelete) return error(404, 'METHOD_NOT_FOUND');
+      final peerId = Uri.decodeComponent(membershipMatch.group(1)!);
+      final target = devices[peerId];
+      if (target == null || target.revoked || target.role == source.role) {
+        return error(403, 'MEMBERSHIP_REQUIRED');
+      }
+      final pairKey = '${source.id}:$peerId';
+      if (revokedMemberships.contains(pairKey)) return error(403, 'MEMBERSHIP_REQUIRED');
+      revokedMemberships.add(pairKey);
+      return json(200, {'status': 'revoked'});
+    }
     if (request.method == 'GET' && path == '/api/v1/devices') {
       if (source.role != 'client') return error(403, 'MEMBERSHIP_REQUIRED');
       return json(200, {
-        'items': devices.values.where((d) => d.role == 'host' && !d.revoked).map((d) {
-          final result = _descriptor(d)..remove('identityKey');
-          if (separatePresence) result.remove('online');
-          return result;
-        }).toList(),
+        'items': devices.values
+            .where((d) => d.role == 'host' && !d.revoked && !revokedMemberships.contains('${source.id}:${d.id}'))
+            .map((d) {
+              final result = _descriptor(d)..remove('identityKey');
+              if (separatePresence) result.remove('online');
+              return result;
+            })
+            .toList(),
         'nextCursor': null,
       });
     }

@@ -179,6 +179,11 @@ abstract interface class RelayMultiHostBackend {
   Future<void> disconnectHost(String hostId, {DshClient? client});
 }
 
+/// Optional host-authoritative membership revocation for stale or offline Remote hosts.
+abstract interface class RelayHostRemovalBackend {
+  Future<void> removeHost(RelayHost host);
+}
+
 /// The relay turned off: nothing to sign in to or connect to.
 class UnavailableRelayBackend implements RelayBackend {
   const UnavailableRelayBackend();

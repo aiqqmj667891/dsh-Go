@@ -130,6 +130,37 @@ void main() {
       expect(account.clientForHost(targetB.id), isNull);
     });
   }
+
+  test('removeHost revokes membership on Server, closes only that tunnel, and drops pin', () async {
+    final clientA = await account.connectHost(targetA, muxOptions: _fastMux);
+    final clientB = await account.connectHost(targetB, muxOptions: _fastMux);
+
+    await account.removeHost(targetA.id);
+
+    expect(clientA.mux.state, DshConnectionState.closed);
+    expect(clientB.mux.state, DshConnectionState.connected);
+    expect(account.clientForHost(targetA.id), isNull);
+    expect(account.clientForHost(targetB.id), same(clientB));
+    final remaining = await account.listHosts();
+    expect(remaining.map((h) => h.id).toList(), [targetB.id]);
+    expect(remaining.single.trust, RemoteHostTrust.pinned);
+  });
+
+  test('removeHost fails closed without dropping local state when Server does not support endpoint', () async {
+    final clientA = await account.connectHost(targetA, muxOptions: _fastMux);
+    server.supportMembershipDelete = false;
+
+    await expectLater(
+      account.removeHost(targetA.id),
+      throwsA(
+        isA<RemoteConnectException>().having((e) => e.failure.code, 'code', 'METHOD_NOT_FOUND'),
+      ),
+    );
+    expect(clientA.mux.state, DshConnectionState.connected);
+    expect(account.clientForHost(targetA.id), same(clientA));
+    final stillListed = await account.listHosts();
+    expect(stillListed.singleWhere((h) => h.id == targetA.id).trust, RemoteHostTrust.pinned);
+  });
 }
 
 Future<void> _eventually(bool Function() condition, {Duration timeout = const Duration(seconds: 5)}) async {

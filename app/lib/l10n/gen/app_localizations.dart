@@ -19991,6 +19991,54 @@ abstract class L10n {
   /// **'中继访问令牌（可选）'**
   String get computerRelayTokenLabel;
 
+  /// No description provided for @computerScopeLanOnly.
+  ///
+  /// In zh, this message translates to:
+  /// **'仅局域网'**
+  String get computerScopeLanOnly;
+
+  /// No description provided for @computerScopeCrossNetwork.
+  ///
+  /// In zh, this message translates to:
+  /// **'支持跨网'**
+  String get computerScopeCrossNetwork;
+
+  /// No description provided for @computerScopeRelay.
+  ///
+  /// In zh, this message translates to:
+  /// **'自建中继'**
+  String get computerScopeRelay;
+
+  /// No description provided for @computerPairScope.
+  ///
+  /// In zh, this message translates to:
+  /// **'范围'**
+  String get computerPairScope;
+
+  /// No description provided for @computerPairLanOnlyHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前二维码仅支持同一局域网直连；如需移动网络跨网访问，请在电脑端「设备」开启「自建中继（免登录）」或登录「DSH Remote」。'**
+  String get computerPairLanOnlyHint;
+
+  /// No description provided for @computerPairRelayCrossNetHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'同一局域网优先直连，切到外部网络时自动经自建中继端到端加密连接。'**
+  String get computerPairRelayCrossNetHint;
+
+  /// No description provided for @computerSectionLanOnlyFooter.
+  ///
+  /// In zh, this message translates to:
+  /// **'标有「仅局域网」的电脑需与手机同 Wi-Fi；如需外出跨网，请在电脑端「设备」开启自建中继（免登录）或登录 DSH Remote，也可点右侧设置补填中继地址。'**
+  String get computerSectionLanOnlyFooter;
+
+  /// No description provided for @computerPairedLanOnlyNotice.
+  ///
+  /// In zh, this message translates to:
+  /// **'已连接「{name}」（仅局域网）· 跨网请在电脑端开启自建中继或 DSH Remote'**
+  String computerPairedLanOnlyNotice(String name);
+
   /// No description provided for @desktopChats.
   ///
   /// In zh, this message translates to:
@@ -20762,7 +20810,7 @@ abstract class L10n {
   /// No description provided for @desktopPhoneStep3.
   ///
   /// In zh, this message translates to:
-  /// **'同一局域网直连，外出自动切换加密中继'**
+  /// **'同一局域网即扫即连；如需外出跨网，可在「设备」开启自建中继或 DSH Remote'**
   String get desktopPhoneStep3;
 
   /// No description provided for @desktopFirewallAllowed.
@@ -21130,6 +21178,24 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'待验证指纹'**
   String get desktopSshHiveUnverified;
+
+  /// No description provided for @desktopPairScopeLanOnly.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前二维码仅限局域网 · 开启右侧「自建中继」或「DSH Remote」即可跨网'**
+  String get desktopPairScopeLanOnly;
+
+  /// No description provided for @desktopPairScopeRelay.
+  ///
+  /// In zh, this message translates to:
+  /// **'已附带自建中继 · 支持跨网连接'**
+  String get desktopPairScopeRelay;
+
+  /// No description provided for @desktopPairScopeLanWithRemote.
+  ///
+  /// In zh, this message translates to:
+  /// **'二维码仅局域网 · 已通过 DSH Remote 支持跨网'**
+  String get desktopPairScopeLanWithRemote;
 
   /// No description provided for @desktopWindowTrayHardwareRender.
   ///
@@ -46732,6 +46798,42 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'打开后无需切换主机，蜂巢里也能直接调度它的 Agent'**
   String get remoteSshJoinHiveHelp;
+
+  /// No description provided for @remoteRemoveHost.
+  ///
+  /// In zh, this message translates to:
+  /// **'移除主机'**
+  String get remoteRemoveHost;
+
+  /// No description provided for @remoteRemoveHostTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'移除「{name}」？'**
+  String remoteRemoveHostTitle(String name);
+
+  /// No description provided for @remoteRemoveHostBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'将解除当前设备与该主机的连接授权，不影响账号下的其他设备。需要重连时可重新配对或登录。'**
+  String get remoteRemoveHostBody;
+
+  /// No description provided for @remoteHostRemoved.
+  ///
+  /// In zh, this message translates to:
+  /// **'已移除「{name}」'**
+  String remoteHostRemoved(String name);
+
+  /// No description provided for @remoteErrRemoveHostUnsupported.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前服务器暂不支持直接移除设备，请前往网页控制台管理'**
+  String get remoteErrRemoveHostUnsupported;
+
+  /// No description provided for @remoteOpenConsoleShort.
+  ///
+  /// In zh, this message translates to:
+  /// **'网页控制台'**
+  String get remoteOpenConsoleShort;
 
   /// No description provided for @remotePairEntry.
   ///

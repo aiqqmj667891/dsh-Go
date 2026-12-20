@@ -36,5 +36,13 @@
   "computerPairErrRelayUnreachable": "Не удаётся подключиться к компьютеру. Убедитесь, что он в сети и ретранслятор доступен.",
   "computerRelayUrlLabel": "URL своего ретранслятора (необязательно)",
   "computerRelayUrlHelp": "Пусто — только локальная сеть; без входа и независимо от DSH Remote",
-  "computerRelayTokenLabel": "Токен доступа ретранслятора (необязательно)"
+  "computerRelayTokenLabel": "Токен доступа ретранслятора (необязательно)",
+  "computerScopeLanOnly": "Только LAN",
+  "computerScopeCrossNetwork": "Удалённый доступ",
+  "computerScopeRelay": "Свой ретранслятор",
+  "computerPairScope": "Доступ",
+  "computerPairLanOnlyHint": "Этот QR-код работает только в одной локальной сети. Для доступа из других сетей включите «Свой ретранслятор» (без входа) или войдите в DSH Remote в разделе «Устройства» на компьютере.",
+  "computerPairRelayCrossNetHint": "В одной LAN подключается напрямую, а вне дома автоматически переходит на зашифрованный свой ретранслятор.",
+  "computerSectionLanOnlyFooter": "Компьютерам с пометкой «Только LAN» нужна та же сеть Wi-Fi. Для доступа извне включите «Свой ретранслятор» (без входа) или DSH Remote в «Устройствах» на компьютере либо укажите адрес ретранслятора справа.",
+  "computerPairedLanOnlyNotice": "Подключено к «{name}» (только LAN) · Для доступа извне включите свой ретранслятор или DSH Remote на компьютере"
 }

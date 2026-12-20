@@ -664,6 +664,9 @@ class LocalComputerController extends ThisComputerController {
       _remoteDo('disconnect-host', params: {'hostId': ?hostId});
 
   @override
+  Future<void> remoteRemoveHost(String hostId) => _remoteDo('remove-host', params: {'hostId': hostId});
+
+  @override
   Future<void> remoteLogout() => _remoteDo('logout');
 
   @override

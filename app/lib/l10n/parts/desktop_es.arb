@@ -127,7 +127,7 @@
   "desktopPhoneStepsTitle": "Vincula en tres pasos",
   "desktopPhoneStep1": "Abre DSH Go en tu teléfono y ve a Dispositivos",
   "desktopPhoneStep2": "Pulsa Escanear y apunta al código QR de la izquierda",
-  "desktopPhoneStep3": "Conexión directa en red local y relevo cifrado automático fuera de casa",
+  "desktopPhoneStep3": "Conexión inmediata en la misma LAN; activa el relevo propio o DSH Remote en Dispositivos para acceso remoto",
   "desktopFirewallAllowed": "Regla de entrada LAN permitida",
   "desktopReadyCardAgents": "Agentes locales",
   "desktopReadyCardAgentsNone": "Instálalos cuando quieras en Agentes",
@@ -188,5 +188,8 @@
   "desktopSshHint": "Conecta directo a tus servidores — sin relé y sin instalar DSH",
   "desktopSshLeaveHive": "Salir de Colmena",
   "desktopSshHiveEnabled": "Colmena activa",
-  "desktopSshHiveUnverified": "Huella sin verificar"
+  "desktopSshHiveUnverified": "Huella sin verificar",
+  "desktopPairScopeLanOnly": "QR solo LAN · Activa el relevo propio o DSH Remote a la derecha para acceso remoto",
+  "desktopPairScopeRelay": "Incluye relevo propio · Listo para acceso remoto",
+  "desktopPairScopeLanWithRemote": "QR de LAN · Acceso remoto activo vía DSH Remote"
 }

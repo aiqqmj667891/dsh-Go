@@ -554,5 +554,11 @@
   "remoteSshModeAgentHostHelp": "Sin instalar DSH: solo requiere Node 22+ en el host, gestiona agentes automáticamente y puede unirse a Colmena",
   "remoteSshAgentHostFooter": "Solo requiere Node 22+ en el host; instala el host de agentes ligero al conectar por primera vez.",
   "remoteSshJoinHive": "Unirse a Colmena automáticamente",
-  "remoteSshJoinHiveHelp": "Usa sus agentes directamente en Colmena sin cambiar de host"
+  "remoteSshJoinHiveHelp": "Usa sus agentes directamente en Colmena sin cambiar de host",
+  "remoteRemoveHost": "Quitar host",
+  "remoteRemoveHostTitle": "¿Quitar «{name}»?",
+  "remoteRemoveHostBody": "Esto revoca la autorización entre este dispositivo y el host sin afectar a otros dispositivos de tu cuenta. Podrás volver a emparejar o iniciar sesión más adelante.",
+  "remoteHostRemoved": "Se quitó «{name}»",
+  "remoteErrRemoveHostUnsupported": "Este servidor aún no admite quitar hosts directamente. Adminístralo en la consola web.",
+  "remoteOpenConsoleShort": "Consola web"
 }

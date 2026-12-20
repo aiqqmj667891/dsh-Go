@@ -11531,6 +11531,35 @@ class L10nEs extends L10n {
   String get computerRelayTokenLabel => 'Token de acceso del relé (opcional)';
 
   @override
+  String get computerScopeLanOnly => 'Solo LAN';
+
+  @override
+  String get computerScopeCrossNetwork => 'Fuera de LAN';
+
+  @override
+  String get computerScopeRelay => 'Relevo propio';
+
+  @override
+  String get computerPairScope => 'Alcance';
+
+  @override
+  String get computerPairLanOnlyHint =>
+      'Este código QR solo funciona en la misma red local. Para acceso remoto o por datos móviles, activa el relevo propio (sin inicio de sesión) o inicia sesión en DSH Remote desde Dispositivos en tu ordenador.';
+
+  @override
+  String get computerPairRelayCrossNetHint =>
+      'Conecta directamente en la misma LAN y cambia automáticamente a tu relevo cifrado propio fuera de casa.';
+
+  @override
+  String get computerSectionLanOnlyFooter =>
+      'Los ordenadores marcados como Solo LAN requieren el mismo Wi-Fi que este teléfono. Para acceso remoto, activa el relevo propio (sin inicio de sesión) o DSH Remote en Dispositivos del ordenador, o edita el relevo a la derecha.';
+
+  @override
+  String computerPairedLanOnlyNotice(String name) {
+    return 'Conectado a «$name» (solo LAN) · Activa el relevo propio o DSH Remote en el ordenador para acceso remoto';
+  }
+
+  @override
   String get desktopChats => 'Chats';
 
   @override
@@ -11966,7 +11995,8 @@ class L10nEs extends L10n {
   String get desktopPhoneStep2 => 'Pulsa Escanear y apunta al código QR de la izquierda';
 
   @override
-  String get desktopPhoneStep3 => 'Conexión directa en red local y relevo cifrado automático fuera de casa';
+  String get desktopPhoneStep3 =>
+      'Conexión inmediata en la misma LAN; activa el relevo propio o DSH Remote en Dispositivos para acceso remoto';
 
   @override
   String get desktopFirewallAllowed => 'Regla de entrada LAN permitida';
@@ -12162,6 +12192,16 @@ class L10nEs extends L10n {
 
   @override
   String get desktopSshHiveUnverified => 'Huella sin verificar';
+
+  @override
+  String get desktopPairScopeLanOnly =>
+      'QR solo LAN · Activa el relevo propio o DSH Remote a la derecha para acceso remoto';
+
+  @override
+  String get desktopPairScopeRelay => 'Incluye relevo propio · Listo para acceso remoto';
+
+  @override
+  String get desktopPairScopeLanWithRemote => 'QR de LAN · Acceso remoto activo vía DSH Remote';
 
   @override
   String get desktopWindowTrayHardwareRender => 'Restaurar renderizado por hardware y reiniciar';
@@ -27135,6 +27175,30 @@ class L10nEs extends L10n {
 
   @override
   String get remoteSshJoinHiveHelp => 'Usa sus agentes directamente en Colmena sin cambiar de host';
+
+  @override
+  String get remoteRemoveHost => 'Quitar host';
+
+  @override
+  String remoteRemoveHostTitle(String name) {
+    return '¿Quitar «$name»?';
+  }
+
+  @override
+  String get remoteRemoveHostBody =>
+      'Esto revoca la autorización entre este dispositivo y el host sin afectar a otros dispositivos de tu cuenta. Podrás volver a emparejar o iniciar sesión más adelante.';
+
+  @override
+  String remoteHostRemoved(String name) {
+    return 'Se quitó «$name»';
+  }
+
+  @override
+  String get remoteErrRemoveHostUnsupported =>
+      'Este servidor aún no admite quitar hosts directamente. Adminístralo en la consola web.';
+
+  @override
+  String get remoteOpenConsoleShort => 'Consola web';
 
   @override
   String get remotePairEntry => 'Emparejar equipo con QR';

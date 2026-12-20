@@ -311,13 +311,35 @@ void main() {
       final unmerged = unmergedRelayHosts([offlineSame, onlineSame, otherHost, legacyHost], [computerA]);
       expect(unmerged.map((h) => h.id).toList(), ['r-other', 'r-legacy']);
 
-      expect(unifiedComputerSubtitle(computerA, matchingRelay: onlineSame), '192.168.1.8:47120 · DSH Remote');
-      expect(unifiedComputerSubtitle(computerA, matchingRelay: offlineSame), '192.168.1.8:47120');
-      expect(unifiedComputerSubtitle(computerA), '192.168.1.8:47120');
+      expect(computerHasCrossNetwork(computerA), isFalse);
+      expect(computerHasCrossNetwork(computerA, matchingRelay: onlineSame), isTrue);
+      expect(computerHasCrossNetwork(computerA, matchingRelay: offlineSame), isTrue);
+      expect(unifiedComputerSubtitle(computerA, matchingRelay: onlineSame), '支持跨网 · DSH Remote · 192.168.1.8:47120');
+      expect(unifiedComputerSubtitle(computerA, matchingRelay: offlineSame), '支持跨网 · DSH Remote · 192.168.1.8:47120');
+      expect(unifiedComputerSubtitle(computerA), '仅局域网 · 192.168.1.8:47120');
+
+      final selfRelayComp = PairedComputer(
+        id: computerA.id,
+        name: '公司台式机',
+        key: keyA,
+        addresses: const ['192.168.1.8:47120'],
+        relay: 'https://relay.example.com/gw',
+      );
+      expect(computerHasCrossNetwork(selfRelayComp), isTrue);
+      expect(unifiedComputerSubtitle(selfRelayComp), '支持跨网 · 自建中继 · 192.168.1.8:47120');
+      expect(unifiedComputerSubtitle(selfRelayComp, matchingRelay: onlineSame), '支持跨网 · 自建中继 · DSH Remote');
 
       final relayOnlyComp = PairedComputer(id: computerA.id, name: '移动本', key: keyA);
-      expect(unifiedComputerSubtitle(relayOnlyComp, matchingRelay: onlineSame), 'DSH Remote');
-      expect(unifiedComputerSubtitle(relayOnlyComp), isNull);
+      expect(unifiedComputerSubtitle(relayOnlyComp, matchingRelay: onlineSame), '支持跨网 · DSH Remote');
+      expect(unifiedComputerSubtitle(relayOnlyComp), '仅局域网');
+
+      final relayUrlOnly = PairedComputer(
+        id: computerA.id,
+        name: '云主机',
+        key: keyA,
+        relay: 'https://relay.example.com/gw',
+      );
+      expect(unifiedComputerSubtitle(relayUrlOnly), '支持跨网 · relay.example.com');
     });
   });
 
@@ -365,7 +387,7 @@ void main() {
 
       // Paired computer appears once with combined LAN + DSH Remote subtitle.
       expect(find.text('书房电脑'), findsOneWidget);
-      expect(find.text('192.168.1.8:47120 · DSH Remote'), findsOneWidget);
+      expect(find.text('支持跨网 · DSH Remote · 192.168.1.8:47120'), findsOneWidget);
       // Unmerged relay host still appears under DSH Remote.
       expect(find.text('工作室 Mac'), findsOneWidget);
       // Same-key relay row is NOT rendered separately.
@@ -418,7 +440,7 @@ void main() {
 
       // Same-key computer rendered once with combined subtitle; duplicate relay row omitted.
       expect(find.text('书房电脑'), findsOneWidget);
-      expect(find.text('192.168.1.8:47120 · DSH Remote'), findsOneWidget);
+      expect(find.text('支持跨网 · DSH Remote · 192.168.1.8:47120'), findsOneWidget);
       expect(find.byKey(const ValueKey('remote-row-r-study')), findsNothing);
       expect(find.byKey(const ValueKey('remote-row-r-studio')), findsOneWidget);
 

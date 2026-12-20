@@ -162,6 +162,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Desk'), findsOneWidget);
       expect(find.text('10.0.0.9:47116'), findsOneWidget);
+      expect(find.text('仅局域网'), findsOneWidget);
+      expect(find.byKey(const ValueKey('pairing-computer-scope-note')), findsOneWidget);
+      expect(find.textContaining('自建中继（免登录）'), findsOneWidget);
       expect(find.textContaining('只配对你自己的电脑'), findsOneWidget);
       expect(find.textContaining('指纹'), findsNothing);
       expect(tester.takeException(), isNull);
@@ -218,10 +221,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Confirm screen displays relay URL without an empty address row.
+      // Confirm screen displays relay URL and cross-network scope without an empty address row.
       expect(find.text('Desk'), findsOneWidget);
       expect(find.text('中继'), findsOneWidget);
       expect(find.text(relayUrl), findsOneWidget);
+      expect(find.text('支持跨网 · 自建中继'), findsOneWidget);
       expect(find.text('地址'), findsNothing);
 
       // Confirm without token -> relay-auth transitions cleanly into token prompt keeping the scanned link.

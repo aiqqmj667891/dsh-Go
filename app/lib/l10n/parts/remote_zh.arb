@@ -1269,5 +1269,25 @@
   "remoteSshModeAgentHostHelp": "免装 DSH，只需远端有 Node 22+，自动托管 Agent 并可加入蜂巢",
   "remoteSshAgentHostFooter": "仅需远端已安装 Node 22+，首次连接时自动部署轻量 Agent 主机。",
   "remoteSshJoinHive": "自动加入蜂巢",
-  "remoteSshJoinHiveHelp": "打开后无需切换主机，蜂巢里也能直接调度它的 Agent"
+  "remoteSshJoinHiveHelp": "打开后无需切换主机，蜂巢里也能直接调度它的 Agent",
+  "remoteRemoveHost": "移除主机",
+  "remoteRemoveHostTitle": "移除「{name}」？",
+  "@remoteRemoveHostTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteRemoveHostBody": "将解除当前设备与该主机的连接授权，不影响账号下的其他设备。需要重连时可重新配对或登录。",
+  "remoteHostRemoved": "已移除「{name}」",
+  "@remoteHostRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteErrRemoveHostUnsupported": "当前服务器暂不支持直接移除设备，请前往网页控制台管理",
+  "remoteOpenConsoleShort": "网页控制台"
 }

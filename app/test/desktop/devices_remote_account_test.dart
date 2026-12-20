@@ -237,6 +237,25 @@ class _RemoteFakeComputer extends FakeComputer {
   }
 
   @override
+  Future<void> remoteRemoveHost(String hostId) async {
+    remoteCalls.add('remove-host:$hostId');
+    final nextIds = _remote.connectedHostIds.where((id) => id != hostId).toList();
+    setRemoteAccount(
+      RemoteAccountState(
+        serverUrl: _remote.serverUrl,
+        signedIn: true,
+        account: _remote.account,
+        status: _remote.status,
+        connectedHostIds: nextIds,
+        hosts: [
+          for (final h in _remote.hosts)
+            if (h.id != hostId) h,
+        ],
+      ),
+    );
+  }
+
+  @override
   Future<void> remoteLogout() async {
     remoteCalls.add('logout');
     setRemoteAccount(RemoteAccountState(serverUrl: _remote.serverUrl, signedIn: false));
@@ -508,11 +527,24 @@ void main() {
     );
     expect(statusDot.tone, StatusTone.ok);
 
-    // Offline host button is disabled.
+    // Pair pane reflects cross-network scope from self-hosted relay.
+    expect(find.byKey(const ValueKey('devices-pair-scope')), findsOneWidget);
+    expect(find.textContaining('已附带自建中继'), findsOneWidget);
+
+    // Offline host button is disabled and exposes a remove button with confirmation.
     final offlineBtn = tester.widget<FilledButton>(
       find.byKey(const ValueKey('devices-remote-host-action-home-nas')),
     );
     expect(offlineBtn.onPressed, isNull);
+    expect(find.byKey(const ValueKey('devices-remote-host-remove-linux-box')), findsNothing);
+    await tester.ensureVisible(find.byKey(const ValueKey('devices-remote-host-remove-home-nas')));
+    await tester.tap(find.byKey(const ValueKey('devices-remote-host-remove-home-nas')));
+    await _settle(tester);
+    expect(find.text('移除「书房 NAS」？'), findsOneWidget);
+    await tester.tap(find.widgetWithText(TextButton, '移除'));
+    await _settle(tester);
+    expect(fake.remoteCalls, contains('remove-host:home-nas'));
+    expect(find.byKey(const ValueKey('devices-remote-host-home-nas')), findsNothing);
 
     // Join second online sibling concurrently while mac-studio remains connected.
     await tester.ensureVisible(find.byKey(const ValueKey('devices-remote-host-action-linux-box')));
@@ -646,6 +678,7 @@ void main() {
     fake.setRemoteAccount(const RemoteAccountState(serverUrl: 'https://self-c.example.com', signedIn: false));
     await _settle(tester);
     expect(find.byKey(const ValueKey('devices-remote-2fa-input')), findsNothing);
+    expect(find.textContaining('当前二维码仅限局域网'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

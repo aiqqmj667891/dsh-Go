@@ -11388,6 +11388,35 @@ class L10nEn extends L10n {
   String get computerRelayTokenLabel => 'Relay access token (optional)';
 
   @override
+  String get computerScopeLanOnly => 'LAN only';
+
+  @override
+  String get computerScopeCrossNetwork => 'Cross-network';
+
+  @override
+  String get computerScopeRelay => 'Self-hosted relay';
+
+  @override
+  String get computerPairScope => 'Scope';
+
+  @override
+  String get computerPairLanOnlyHint =>
+      'This QR code works on the same LAN only. For cellular or remote access, enable Self-hosted relay (no login) or sign in to DSH Remote under Devices on your computer.';
+
+  @override
+  String get computerPairRelayCrossNetHint =>
+      'Connects directly on the same LAN and switches automatically to your encrypted self-hosted relay away from home.';
+
+  @override
+  String get computerSectionLanOnlyFooter =>
+      'Computers marked LAN only need the same Wi-Fi as this phone. For remote access, enable Self-hosted relay (no login) or DSH Remote under Devices on your computer, or edit the relay URL on the right.';
+
+  @override
+  String computerPairedLanOnlyNotice(String name) {
+    return 'Connected to “$name” (LAN only) · Enable Self-hosted relay or DSH Remote on the computer for remote access';
+  }
+
+  @override
   String get desktopChats => 'Chats';
 
   @override
@@ -11817,7 +11846,8 @@ class L10nEn extends L10n {
   String get desktopPhoneStep2 => 'Tap Scan and point the camera at the QR code';
 
   @override
-  String get desktopPhoneStep3 => 'Connects directly on LAN and falls back to encrypted relay away from home';
+  String get desktopPhoneStep3 =>
+      'Instant connection on the same LAN; enable Self-hosted relay or DSH Remote under Devices for remote access';
 
   @override
   String get desktopFirewallAllowed => 'LAN inbound rule is allowed';
@@ -12013,6 +12043,16 @@ class L10nEn extends L10n {
 
   @override
   String get desktopSshHiveUnverified => 'Fingerprint unverified';
+
+  @override
+  String get desktopPairScopeLanOnly =>
+      'LAN-only QR · Enable Self-hosted relay or DSH Remote on the right for remote access';
+
+  @override
+  String get desktopPairScopeRelay => 'Includes self-hosted relay · Cross-network ready';
+
+  @override
+  String get desktopPairScopeLanWithRemote => 'LAN QR · Cross-network active via DSH Remote';
 
   @override
   String get desktopWindowTrayHardwareRender => 'Restore hardware rendering & restart';
@@ -26793,6 +26833,30 @@ class L10nEn extends L10n {
 
   @override
   String get remoteSshJoinHiveHelp => 'Schedule this host’s agents in Hive directly without switching hosts';
+
+  @override
+  String get remoteRemoveHost => 'Remove host';
+
+  @override
+  String remoteRemoveHostTitle(String name) {
+    return 'Remove “$name”?';
+  }
+
+  @override
+  String get remoteRemoveHostBody =>
+      'This revokes authorization between this device and the host without affecting other devices on your account. You can re-pair or sign in again later.';
+
+  @override
+  String remoteHostRemoved(String name) {
+    return 'Removed “$name”';
+  }
+
+  @override
+  String get remoteErrRemoveHostUnsupported =>
+      'This server does not support removing hosts directly yet. Manage it in the web console.';
+
+  @override
+  String get remoteOpenConsoleShort => 'Web console';
 
   @override
   String get remotePairEntry => 'Pair a computer by scanning';

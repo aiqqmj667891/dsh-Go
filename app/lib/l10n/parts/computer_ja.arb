@@ -36,5 +36,13 @@
   "computerPairErrRelayUnreachable": "このパソコンに接続できません。オンラインでリレーサービスが利用可能か確認してください。",
   "computerRelayUrlLabel": "セルフホストリレーURL（任意）",
   "computerRelayUrlHelp": "空欄時はLANのみ。ログイン不要、DSH Remote に依存しません",
-  "computerRelayTokenLabel": "リレーアクセストークン（任意）"
+  "computerRelayTokenLabel": "リレーアクセストークン（任意）",
+  "computerScopeLanOnly": "LAN のみ",
+  "computerScopeCrossNetwork": "外出先対応",
+  "computerScopeRelay": "セルフホストリレー",
+  "computerPairScope": "接続範囲",
+  "computerPairLanOnlyHint": "この QR コードは同一 LAN 内専用です。モバイル回線など外出先から接続するには、PC の「デバイス」でセルフホストリレー（ログイン不要）を有効にするか、DSH Remote にログインしてください。",
+  "computerPairRelayCrossNetHint": "同一 LAN では直接接続し、外出時は自動で暗号化セルフホストリレーに切り替わります。",
+  "computerSectionLanOnlyFooter": "「LAN のみ」のパソコンはスマホと同じ Wi-Fi が必要です。外出先から接続するには PC の「デバイス」でセルフホストリレー（ログイン不要）または DSH Remote を有効にするか、右側の設定からリレー URL を追加してください。",
+  "computerPairedLanOnlyNotice": "「{name}」に接続しました（LAN のみ）· 外出先からの接続は PC でセルフホストリレーまたは DSH Remote を有効にしてください"
 }

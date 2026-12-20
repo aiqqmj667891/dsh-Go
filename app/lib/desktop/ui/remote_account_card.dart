@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/l10n.dart';
 import '../../remote/relay/relay_backend.dart' show RelayHost;
 import '../../state/hosts_state.dart' show defaultRelayServer, urlOpenerProvider;
+import '../../ui/common/app_dialog.dart';
 import '../../ui/common/expand_reveal.dart';
 import '../../ui/common/status_dot.dart';
 import '../../ui/share/qr_code.dart';
@@ -396,6 +397,44 @@ class _RemoteAccountCardState extends ConsumerState<RemoteAccountCard> {
       }
     } catch (error) {
       if (mounted) setState(() => _actionError = _friendlyError(error));
+    } finally {
+      if (mounted) setState(() => _busyHosts.remove(host.id));
+    }
+  }
+
+  Future<void> _removeHost(RemoteAccountHost host) async {
+    if (_busyHosts.contains(host.id)) return;
+    final l10n = context.l10n;
+    final sure = await showAppDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l10n.remoteRemoveHostTitle(host.name)),
+        content: Text(l10n.remoteRemoveHostBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l10n.commonCancel)),
+          TextButton(
+            style: TextButton.styleFrom(foregroundColor: DshColors.of(dialog).danger),
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(l10n.desktopRemove),
+          ),
+        ],
+      ),
+    );
+    if (sure != true || !mounted) return;
+    setState(() {
+      _busyHosts.add(host.id);
+      _actionError = null;
+    });
+    try {
+      await ref.read(thisComputerProvider.notifier).remoteRemoveHost(host.id);
+    } catch (error) {
+      if (mounted) {
+        final unsupported =
+            error is DshHttpException && (error.statusCode == 404 || error.statusCode == 405);
+        setState(
+          () => _actionError = unsupported ? l10n.remoteErrRemoveHostUnsupported : _friendlyError(error),
+        );
+      }
     } finally {
       if (mounted) setState(() => _busyHosts.remove(host.id));
     }
@@ -1076,6 +1115,9 @@ class _RemoteAccountCardState extends ConsumerState<RemoteAccountCard> {
                     onToggle: () => unawaited(
                       _toggleHost(host, host.connected || account.connectedHostIds.contains(host.id)),
                     ),
+                    onRemove: !host.online && !(host.connected || account.connectedHostIds.contains(host.id))
+                        ? () => unawaited(_removeHost(host))
+                        : null,
                   ),
               ],
             ),
@@ -1091,12 +1133,14 @@ class _SiblingHostRow extends StatelessWidget {
     required this.connected,
     required this.busy,
     required this.onToggle,
+    this.onRemove,
   });
 
   final RemoteAccountHost host;
   final bool connected;
   final bool busy;
   final VoidCallback onToggle;
+  final VoidCallback? onRemove;
 
   @override
   Widget build(BuildContext context) {
@@ -1169,7 +1213,7 @@ class _SiblingHostRow extends StatelessWidget {
                   ? const SizedBox.square(dimension: 13, child: CircularProgressIndicator(strokeWidth: 1.8))
                   : Text(l10n.desktopRemoteDisconnectHive),
             )
-          else
+          else ...[
             FilledButton.tonal(
               key: ValueKey('devices-remote-host-action-${host.id}'),
               style: actionStyle,
@@ -1178,6 +1222,16 @@ class _SiblingHostRow extends StatelessWidget {
                   ? const SizedBox.square(dimension: 13, child: CircularProgressIndicator(strokeWidth: 1.8))
                   : Text(l10n.desktopRemoteJoinHive),
             ),
+            if (onRemove != null) ...[
+              const SizedBox(width: 4),
+              DesktopKey(
+                key: ValueKey('devices-remote-host-remove-${host.id}'),
+                icon: AppIcons.remove,
+                tooltip: l10n.remoteRemoveHost,
+                onPressed: busy ? null : onRemove,
+              ),
+            ],
+          ],
         ],
       ),
     );

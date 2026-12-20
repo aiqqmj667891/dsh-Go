@@ -197,7 +197,7 @@
   "desktopPhoneStepsTitle": "三步完成配对",
   "desktopPhoneStep1": "打开手机端 DSH Go，进入「设备」页",
   "desktopPhoneStep2": "点右上角扫码，对准左侧二维码",
-  "desktopPhoneStep3": "同一局域网直连，外出自动切换加密中继",
+  "desktopPhoneStep3": "同一局域网即扫即连；如需外出跨网，可在「设备」开启自建中继或 DSH Remote",
   "desktopFirewallAllowed": "已放行局域网入站连接",
   "desktopReadyCardAgents": "本机 Agent",
   "desktopReadyCardAgentsNone": "随时可在 Agent 页一键安装",
@@ -279,5 +279,8 @@
   "desktopSshHint": "直连自有服务器，无需中继，也可免装 DSH",
   "desktopSshLeaveHive": "移出蜂巢",
   "desktopSshHiveEnabled": "已启用蜂巢",
-  "desktopSshHiveUnverified": "待验证指纹"
+  "desktopSshHiveUnverified": "待验证指纹",
+  "desktopPairScopeLanOnly": "当前二维码仅限局域网 · 开启右侧「自建中继」或「DSH Remote」即可跨网",
+  "desktopPairScopeRelay": "已附带自建中继 · 支持跨网连接",
+  "desktopPairScopeLanWithRemote": "二维码仅局域网 · 已通过 DSH Remote 支持跨网"
 }

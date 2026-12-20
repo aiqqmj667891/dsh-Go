@@ -10855,6 +10855,33 @@ class L10nZh extends L10n {
   String get computerRelayTokenLabel => '中继访问令牌（可选）';
 
   @override
+  String get computerScopeLanOnly => '仅局域网';
+
+  @override
+  String get computerScopeCrossNetwork => '支持跨网';
+
+  @override
+  String get computerScopeRelay => '自建中继';
+
+  @override
+  String get computerPairScope => '范围';
+
+  @override
+  String get computerPairLanOnlyHint => '当前二维码仅支持同一局域网直连；如需移动网络跨网访问，请在电脑端「设备」开启「自建中继（免登录）」或登录「DSH Remote」。';
+
+  @override
+  String get computerPairRelayCrossNetHint => '同一局域网优先直连，切到外部网络时自动经自建中继端到端加密连接。';
+
+  @override
+  String get computerSectionLanOnlyFooter =>
+      '标有「仅局域网」的电脑需与手机同 Wi-Fi；如需外出跨网，请在电脑端「设备」开启自建中继（免登录）或登录 DSH Remote，也可点右侧设置补填中继地址。';
+
+  @override
+  String computerPairedLanOnlyNotice(String name) {
+    return '已连接「$name」（仅局域网）· 跨网请在电脑端开启自建中继或 DSH Remote';
+  }
+
+  @override
   String get desktopChats => '对话';
 
   @override
@@ -11259,7 +11286,7 @@ class L10nZh extends L10n {
   String get desktopPhoneStep2 => '点右上角扫码，对准左侧二维码';
 
   @override
-  String get desktopPhoneStep3 => '同一局域网直连，外出自动切换加密中继';
+  String get desktopPhoneStep3 => '同一局域网即扫即连；如需外出跨网，可在「设备」开启自建中继或 DSH Remote';
 
   @override
   String get desktopFirewallAllowed => '已放行局域网入站连接';
@@ -11449,6 +11476,15 @@ class L10nZh extends L10n {
 
   @override
   String get desktopSshHiveUnverified => '待验证指纹';
+
+  @override
+  String get desktopPairScopeLanOnly => '当前二维码仅限局域网 · 开启右侧「自建中继」或「DSH Remote」即可跨网';
+
+  @override
+  String get desktopPairScopeRelay => '已附带自建中继 · 支持跨网连接';
+
+  @override
+  String get desktopPairScopeLanWithRemote => '二维码仅局域网 · 已通过 DSH Remote 支持跨网';
 
   @override
   String get desktopWindowTrayHardwareRender => '恢复硬件渲染并重启';
@@ -25563,6 +25599,28 @@ class L10nZh extends L10n {
 
   @override
   String get remoteSshJoinHiveHelp => '打开后无需切换主机，蜂巢里也能直接调度它的 Agent';
+
+  @override
+  String get remoteRemoveHost => '移除主机';
+
+  @override
+  String remoteRemoveHostTitle(String name) {
+    return '移除「$name」？';
+  }
+
+  @override
+  String get remoteRemoveHostBody => '将解除当前设备与该主机的连接授权，不影响账号下的其他设备。需要重连时可重新配对或登录。';
+
+  @override
+  String remoteHostRemoved(String name) {
+    return '已移除「$name」';
+  }
+
+  @override
+  String get remoteErrRemoveHostUnsupported => '当前服务器暂不支持直接移除设备，请前往网页控制台管理';
+
+  @override
+  String get remoteOpenConsoleShort => '网页控制台';
 
   @override
   String get remotePairEntry => '扫码配对电脑';

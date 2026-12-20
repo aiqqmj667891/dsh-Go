@@ -1102,6 +1102,15 @@ class RemoteAccount {
     if (pins.remove(hostId) != null) await _savePins(pins);
   }
 
+  /// Revokes this client device's membership with [hostId] on the Server,
+  /// closes any active tunnel to it, and clears its pinned identity key.
+  /// Host-authoritative: local state is kept untouched if the Server refuses.
+  Future<void> removeHost(String hostId) => _guard(() async {
+    await _withToken((token) => api.revokeMembership(token, hostId));
+    await disconnectHost(hostId);
+    await forgetHost(hostId);
+  });
+
   Future<Map<String, _Pin>> _loadPins() async {
     final cached = _pins;
     if (cached != null) return cached;

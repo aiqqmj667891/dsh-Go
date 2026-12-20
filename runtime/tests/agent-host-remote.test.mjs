@@ -442,10 +442,26 @@ function createMockRemoteServer({
       return sendJson(res, 200, { status: 'revoked' });
     }
 
+    const membershipMatch = /^\/api\/v1\/device-memberships\/([^/]+)$/.exec(path);
+    if (req.method === 'DELETE' && membershipMatch) {
+      if (state.disableMembershipDelete) return sendErr(res, 404, 'METHOD_NOT_FOUND');
+      const peerId = decodeURIComponent(membershipMatch[1]);
+      const target = devices.get(peerId);
+      if (!target || target.revoked || target.account !== caller.account || target.descriptor.role === caller.descriptor.role) {
+        return sendErr(res, 403, 'MEMBERSHIP_REQUIRED');
+      }
+      state.revokedMemberships ??= new Set();
+      const pairKey = `${caller.descriptor.deviceId}:${peerId}`;
+      if (state.revokedMemberships.has(pairKey)) return sendErr(res, 403, 'MEMBERSHIP_REQUIRED');
+      state.revokedMemberships.add(pairKey);
+      return sendJson(res, 200, { status: 'revoked' });
+    }
+
     if (req.method === 'GET' && path === '/api/v1/devices') {
       if (caller.descriptor.role !== 'client') return sendErr(res, 403, 'MEMBERSHIP_REQUIRED');
       const items = [...devices.values()]
-        .filter(d => d.descriptor.role === 'host' && !d.revoked && d.account === caller.account)
+        .filter(d => d.descriptor.role === 'host' && !d.revoked && d.account === caller.account
+          && !state.revokedMemberships?.has(`${caller.descriptor.deviceId}:${d.descriptor.deviceId}`))
         .map(d => {
           const copy = { ...d.descriptor, membershipId: `account:${d.account}`, online: Boolean(primaryPeer(d.descriptor.deviceId)), lastSeenAt: Date.now() };
           delete copy.identityKey;
@@ -2488,4 +2504,54 @@ test('RemoteManager authGen ignores stale enrollments, cancels in-flight OAuth/p
   assert.equal(host2.remote.state().oauth, null);
   assert.equal(host2.remote.state().signedIn, false);
   assert.ok(changes > changesBefore, 'must emit change when post-approval OAuth enrollment fails');
+});
+
+test('RemoteManager removeHost revokes membership host-authoritatively and updates hosts list', TIMEOUT, async t => {
+  const undo = cleanup(t);
+  const mock = createMockRemoteServer({ account: 'alice@example.test', password: 'secret-password-99' });
+  await mock.start();
+  undo(() => mock.close());
+
+  const root = mkdtempSync(join(tmpdir(), 'agent-remote-remove-'));
+  undo(() => rmSync(root, { recursive: true, force: true }));
+  const host = await startAgentHost({
+    dataRoot: root,
+    gateway: { listen: { host: '127.0.0.1', discoveryPort: null } },
+  });
+  undo(() => host.close());
+
+  await host.remote.setServer(mock.state.url);
+  await host.remote.loginWithPassword({ email: 'alice@example.test', password: 'secret-password-99' });
+
+  // Register a stale offline sibling host under the same account.
+  const staleId = uuidV7();
+  const staleKey = toBase64Url(generateKey().publicKey);
+  mock.state.devices.set(staleId, {
+    descriptor: {
+      deviceId: staleId,
+      name: 'Old Laptop',
+      role: 'host',
+      platform: 'win32',
+      identityKey: staleKey,
+      clientVersion: '0.6.12+dsh-go.test',
+    },
+    revoked: false,
+    account: 'alice@example.test',
+    restricted: false,
+  });
+
+  await host.remote.refreshHosts();
+  assert.equal(host.remote.state().hosts.some(h => h.id === staleId), true);
+
+  // Older server returning 404 fails closed and leaves host in state.
+  mock.state.disableMembershipDelete = true;
+  await assert.rejects(() => host.remote.removeHost(staleId), err => err.code === 'METHOD_NOT_FOUND');
+  assert.equal(host.remote.state().hosts.some(h => h.id === staleId), true);
+
+  // Supported server revokes membership and drops host from state & future refresh.
+  mock.state.disableMembershipDelete = false;
+  const after = await host.remote.removeHost(staleId);
+  assert.equal(after.hosts.some(h => h.id === staleId), false);
+  await host.remote.refreshHosts();
+  assert.equal(host.remote.state().hosts.some(h => h.id === staleId), false);
 });

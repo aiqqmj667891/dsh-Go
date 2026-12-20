@@ -127,7 +127,7 @@
   "desktopPhoneStepsTitle": "Подключение за 3 шага",
   "desktopPhoneStep1": "Откройте DSH Go на телефоне и перейдите в «Устройства»",
   "desktopPhoneStep2": "Нажмите «Сканировать» и наведите камеру на QR-код слева",
-  "desktopPhoneStep3": "Прямое соединение в локальной сети и зашифрованный ретранслятор вне дома",
+  "desktopPhoneStep3": "Мгновенное подключение в одной LAN; для доступа извне включите свой ретранслятор или DSH Remote в «Устройствах»",
   "desktopFirewallAllowed": "Входящее правило LAN разрешено",
   "desktopReadyCardAgents": "Локальные агенты",
   "desktopReadyCardAgentsNone": "Можно установить позже в разделе «Агенты»",
@@ -188,5 +188,8 @@
   "desktopSshHint": "Прямое подключение к своим серверам — без ретранслятора и без установки DSH",
   "desktopSshLeaveHive": "Из Улья",
   "desktopSshHiveEnabled": "Улей включён",
-  "desktopSshHiveUnverified": "Отпечаток не подтверждён"
+  "desktopSshHiveUnverified": "Отпечаток не подтверждён",
+  "desktopPairScopeLanOnly": "QR только для LAN · Включите справа «Свой ретранслятор» или DSH Remote для доступа извне",
+  "desktopPairScopeRelay": "Со своим ретранслятором · Доступ из других сетей",
+  "desktopPairScopeLanWithRemote": "QR для LAN · Удалённый доступ работает через DSH Remote"
 }

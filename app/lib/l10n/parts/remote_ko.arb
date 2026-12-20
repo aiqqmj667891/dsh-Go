@@ -554,5 +554,11 @@
   "remoteSshModeAgentHostHelp": "DSH 설치 없이 호스트에 Node 22+만 있으면 에이전트를 자동 관리하고 하이브에도 합류해요",
   "remoteSshAgentHostFooter": "호스트에 Node 22+만 있으면 첫 연결 시 경량 에이전트 호스트를 자동으로 배치해요.",
   "remoteSshJoinHive": "하이브 자동 합류",
-  "remoteSshJoinHiveHelp": "호스트를 전환하지 않고도 하이브에서 이 호스트의 에이전트를 바로 호출할 수 있어요"
+  "remoteSshJoinHiveHelp": "호스트를 전환하지 않고도 하이브에서 이 호스트의 에이전트를 바로 호출할 수 있어요",
+  "remoteRemoveHost": "호스트 제거",
+  "remoteRemoveHostTitle": "‘{name}’을(를) 제거할까요?",
+  "remoteRemoveHostBody": "이 기기와 호스트 간의 연결 권한을 해제합니다. 계정의 다른 기기에는 영향을 주지 않습니다. 다시 연결하려면 재페어링하거나 로그인하세요.",
+  "remoteHostRemoved": "‘{name}’을(를) 제거했습니다",
+  "remoteErrRemoveHostUnsupported": "이 서버는 아직 호스트 직접 제거를 지원하지 않습니다. 웹 콘솔에서 관리해 주세요.",
+  "remoteOpenConsoleShort": "웹 콘솔"
 }

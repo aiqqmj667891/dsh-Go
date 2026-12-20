@@ -36,5 +36,13 @@
   "computerPairErrRelayUnreachable": "No se puede conectar con este equipo. Comprueba que esté en línea y que el relé esté disponible.",
   "computerRelayUrlLabel": "URL de relé propio (opcional)",
   "computerRelayUrlHelp": "Déjalo vacío para usar solo LAN — sin cuenta ni DSH Remote",
-  "computerRelayTokenLabel": "Token de acceso del relé (opcional)"
+  "computerRelayTokenLabel": "Token de acceso del relé (opcional)",
+  "computerScopeLanOnly": "Solo LAN",
+  "computerScopeCrossNetwork": "Fuera de LAN",
+  "computerScopeRelay": "Relevo propio",
+  "computerPairScope": "Alcance",
+  "computerPairLanOnlyHint": "Este código QR solo funciona en la misma red local. Para acceso remoto o por datos móviles, activa el relevo propio (sin inicio de sesión) o inicia sesión en DSH Remote desde Dispositivos en tu ordenador.",
+  "computerPairRelayCrossNetHint": "Conecta directamente en la misma LAN y cambia automáticamente a tu relevo cifrado propio fuera de casa.",
+  "computerSectionLanOnlyFooter": "Los ordenadores marcados como Solo LAN requieren el mismo Wi-Fi que este teléfono. Para acceso remoto, activa el relevo propio (sin inicio de sesión) o DSH Remote en Dispositivos del ordenador, o edita el relevo a la derecha.",
+  "computerPairedLanOnlyNotice": "Conectado a «{name}» (solo LAN) · Activa el relevo propio o DSH Remote en el ordenador para acceso remoto"
 }

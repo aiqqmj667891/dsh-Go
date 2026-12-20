@@ -85,5 +85,20 @@
   "computerPairErrRelayUnreachable": "连不上这台电脑。请确认它在线，且中继服务可用。",
   "computerRelayUrlLabel": "自建中继地址（可选）",
   "computerRelayUrlHelp": "留空仅走局域网；免登录，不依赖 DSH Remote",
-  "computerRelayTokenLabel": "中继访问令牌（可选）"
+  "computerRelayTokenLabel": "中继访问令牌（可选）",
+  "computerScopeLanOnly": "仅局域网",
+  "computerScopeCrossNetwork": "支持跨网",
+  "computerScopeRelay": "自建中继",
+  "computerPairScope": "范围",
+  "computerPairLanOnlyHint": "当前二维码仅支持同一局域网直连；如需移动网络跨网访问，请在电脑端「设备」开启「自建中继（免登录）」或登录「DSH Remote」。",
+  "computerPairRelayCrossNetHint": "同一局域网优先直连，切到外部网络时自动经自建中继端到端加密连接。",
+  "computerSectionLanOnlyFooter": "标有「仅局域网」的电脑需与手机同 Wi-Fi；如需外出跨网，请在电脑端「设备」开启自建中继（免登录）或登录 DSH Remote，也可点右侧设置补填中继地址。",
+  "computerPairedLanOnlyNotice": "已连接「{name}」（仅局域网）· 跨网请在电脑端开启自建中继或 DSH Remote",
+  "@computerPairedLanOnlyNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

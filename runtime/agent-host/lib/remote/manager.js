@@ -939,6 +939,34 @@ export class RemoteManager extends EventEmitter {
     return this.state();
   }
 
+  async removeHost(hostId) {
+    if (typeof hostId !== 'string' || !hostId.trim()) {
+      throw new RemoteApiError('INVALID_ARGUMENT', 'hostId is required.');
+    }
+    if (!this.#store.signedIn) {
+      throw new RemoteApiError('ACCOUNT_AUTH_REQUIRED', 'Sign in to Remote server first.');
+    }
+    if (this.#store.hostOnly || !this.#store.client.tokens?.accessToken) {
+      throw new RemoteApiError('HOST_ONLY', 'Pairing-restricted login cannot manage sibling hosts.');
+    }
+    const id = hostId.trim();
+    if (id === this.#store.host.deviceId) {
+      throw new RemoteApiError('INVALID_ARGUMENT', 'Cannot remove this host itself.');
+    }
+    const gen = this.#authGen;
+    const api = this.#api;
+    await this.#withClientToken(token => api.revokeMembership(token, id));
+    if (this.#closed || gen !== this.#authGen) return this.state();
+    this.#peerPool.disconnect(id);
+    if (this.#store.pins[id]) {
+      delete this.#store.pins[id];
+      this.#saveStore();
+    }
+    this.#hosts = this.#hosts.filter(h => h.id !== id);
+    this.#changedSoon();
+    return this.state();
+  }
+
   async logout() {
     this.#authGen++;
     this.#cancelOAuthInternal();
@@ -1031,6 +1059,7 @@ export class RemoteManager extends EventEmitter {
       if (action === 'refresh-hosts') return send(res, 200, await this.refreshHosts());
       if (action === 'connect-host') return send(res, 200, await this.connectHost(body.hostId));
       if (action === 'disconnect-host') return send(res, 200, this.disconnectHost(body.hostId));
+      if (action === 'remove-host') return send(res, 200, await this.removeHost(body.hostId));
       if (action === 'logout') return send(res, 200, await this.logout());
       return error(res, 400, 'bad-request', 'unknown remote-account action');
     } catch (failure) {

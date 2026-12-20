@@ -6670,6 +6670,21 @@
   "computerRelayUrlLabel": "自建中继地址（可选）",
   "computerRelayUrlHelp": "留空仅走局域网；免登录，不依赖 DSH Remote",
   "computerRelayTokenLabel": "中继访问令牌（可选）",
+  "computerScopeLanOnly": "仅局域网",
+  "computerScopeCrossNetwork": "支持跨网",
+  "computerScopeRelay": "自建中继",
+  "computerPairScope": "范围",
+  "computerPairLanOnlyHint": "当前二维码仅支持同一局域网直连；如需移动网络跨网访问，请在电脑端「设备」开启「自建中继（免登录）」或登录「DSH Remote」。",
+  "computerPairRelayCrossNetHint": "同一局域网优先直连，切到外部网络时自动经自建中继端到端加密连接。",
+  "computerSectionLanOnlyFooter": "标有「仅局域网」的电脑需与手机同 Wi-Fi；如需外出跨网，请在电脑端「设备」开启自建中继（免登录）或登录 DSH Remote，也可点右侧设置补填中继地址。",
+  "computerPairedLanOnlyNotice": "已连接「{name}」（仅局域网）· 跨网请在电脑端开启自建中继或 DSH Remote",
+  "@computerPairedLanOnlyNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "desktopChats": "对话",
   "desktopDevices": "设备",
   "desktopAgents": "Agent",
@@ -6868,7 +6883,7 @@
   "desktopPhoneStepsTitle": "三步完成配对",
   "desktopPhoneStep1": "打开手机端 DSH Go，进入「设备」页",
   "desktopPhoneStep2": "点右上角扫码，对准左侧二维码",
-  "desktopPhoneStep3": "同一局域网直连，外出自动切换加密中继",
+  "desktopPhoneStep3": "同一局域网即扫即连；如需外出跨网，可在「设备」开启自建中继或 DSH Remote",
   "desktopFirewallAllowed": "已放行局域网入站连接",
   "desktopReadyCardAgents": "本机 Agent",
   "desktopReadyCardAgentsNone": "随时可在 Agent 页一键安装",
@@ -6951,6 +6966,9 @@
   "desktopSshLeaveHive": "移出蜂巢",
   "desktopSshHiveEnabled": "已启用蜂巢",
   "desktopSshHiveUnverified": "待验证指纹",
+  "desktopPairScopeLanOnly": "当前二维码仅限局域网 · 开启右侧「自建中继」或「DSH Remote」即可跨网",
+  "desktopPairScopeRelay": "已附带自建中继 · 支持跨网连接",
+  "desktopPairScopeLanWithRemote": "二维码仅局域网 · 已通过 DSH Remote 支持跨网",
   "desktopWindowTrayHardwareRender": "恢复硬件渲染并重启",
   "desktopWindowTrayOpen": "打开",
   "desktopWindowTrayPair": "配对手机",
@@ -15717,6 +15735,26 @@
   "remoteSshAgentHostFooter": "仅需远端已安装 Node 22+，首次连接时自动部署轻量 Agent 主机。",
   "remoteSshJoinHive": "自动加入蜂巢",
   "remoteSshJoinHiveHelp": "打开后无需切换主机，蜂巢里也能直接调度它的 Agent",
+  "remoteRemoveHost": "移除主机",
+  "remoteRemoveHostTitle": "移除「{name}」？",
+  "@remoteRemoveHostTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteRemoveHostBody": "将解除当前设备与该主机的连接授权，不影响账号下的其他设备。需要重连时可重新配对或登录。",
+  "remoteHostRemoved": "已移除「{name}」",
+  "@remoteHostRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteErrRemoveHostUnsupported": "当前服务器暂不支持直接移除设备，请前往网页控制台管理",
+  "remoteOpenConsoleShort": "网页控制台",
   "remotePairEntry": "扫码配对电脑",
   "remotePairTitle": "扫码配对电脑",
   "remotePairSubtitle": "免注册 Remote 账号，不传 DeepSeek 密码或登录凭据",

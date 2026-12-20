@@ -118,13 +118,65 @@ class _RemoteScreenState extends ConsumerState<RemoteScreen> {
       return;
     }
     final l10n = context.l10n;
+    final canRemove = !account.hostsFailed && ref.read(relayBackendProvider) is RelayHostRemovalBackend;
     messenger
       ?..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
           content: Text(account.hostsFailed ? l10n.remoteErrRefreshHosts : l10n.remoteHostOfflineHint(host.name)),
+          action: canRemove
+              ? SnackBarAction(label: l10n.remoteRemoveHost, onPressed: () => unawaited(_removeRelayHost(now)))
+              : null,
         ),
       );
+  }
+
+  Future<void> _removeRelayHost(RelayHost host) async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final sure = await showAppDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l10n.remoteRemoveHostTitle(host.name)),
+        content: Text(l10n.remoteRemoveHostBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l10n.commonCancel)),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: DshColors.of(dialog).danger,
+              foregroundColor: Theme.of(dialog).colorScheme.onError,
+            ),
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(l10n.desktopRemove),
+          ),
+        ],
+      ),
+    );
+    if (sure != true || !mounted) return;
+    try {
+      await ref.read(relayAccountProvider.notifier).removeHost(host);
+      if (!mounted) return;
+      messenger
+        ?..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.remoteHostRemoved(host.name))));
+    } on HostLinkError catch (error) {
+      if (!mounted) return;
+      messenger
+        ?..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(error.message),
+            action: error.kind == HostLinkErrorKind.unavailable
+                ? SnackBarAction(label: l10n.remoteOpenConsoleShort, onPressed: _openConsole)
+                : null,
+          ),
+        );
+    } on Object {
+      if (!mounted) return;
+      messenger
+        ?..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.commonFailedTryAgain)));
+    }
   }
 
   /// A host added while this phone has nothing to run on (no runtime, first
@@ -174,7 +226,12 @@ class _RemoteScreenState extends ConsumerState<RemoteScreen> {
             ),
           ],
         ),
-        if (signedIn) _RelayHostsSection(onUse: (h) => unawaited(_use(h)), onOffline: _useOffline),
+        if (signedIn)
+          _RelayHostsSection(
+            onUse: (h) => unawaited(_use(h)),
+            onOffline: _useOffline,
+            onRemove: (h) => unawaited(_removeRelayHost(h)),
+          ),
         _ComputersSection(onUse: (h) => unawaited(_use(h))),
         SettingsSection(
           title: l10n.remoteSshHosts,
@@ -575,9 +632,12 @@ class _ComputersSection extends ConsumerWidget {
       relayAccountProvider.select((a) => a.value?.signedIn == true ? a.value!.hosts : const <RelayHost>[]),
     );
     final active = ref.watch(activeHostProvider);
+    final hasLanOnly = computers.any(
+      (c) => !computerHasCrossNetwork(c, matchingRelay: matchingRelayHost(c, relayHosts)),
+    );
     return SettingsSection(
       title: l10n.computerSectionTitle,
-      footer: Text(l10n.computerSectionFooter),
+      footer: Text(hasLanOnly ? l10n.computerSectionLanOnlyFooter : l10n.computerSectionFooter),
       children: [
         for (final computer in computers)
           Builder(
@@ -594,7 +654,7 @@ class _ComputersSection extends ConsumerWidget {
                 icon: hostKindIcon(HostKind.computer),
                 tinted: false,
                 title: computer.name,
-                subtitle: unifiedComputerSubtitle(computer, matchingRelay: matchedRelay),
+                subtitle: unifiedComputerSubtitle(computer, matchingRelay: matchedRelay, l10n: l10n),
                 onTap: () => onUse(host),
                 value: view == null ? null : _HostState(view),
                 trailing: _EdgeIconButton(
@@ -892,10 +952,11 @@ class _SshRow extends ConsumerWidget {
 /// The signed-in account's hosts not already unified into [_ComputersSection]
 /// (the account itself is [_AccountCard]).
 class _RelayHostsSection extends ConsumerWidget {
-  const _RelayHostsSection({required this.onUse, required this.onOffline});
+  const _RelayHostsSection({required this.onUse, required this.onOffline, required this.onRemove});
 
   final ValueChanged<HostRef> onUse;
   final ValueChanged<RelayHost> onOffline;
+  final ValueChanged<RelayHost> onRemove;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -907,6 +968,7 @@ class _RelayHostsSection extends ConsumerWidget {
     if (!account.hostsFailed && account.hosts.isNotEmpty && hosts.isEmpty) return const SizedBox.shrink();
     final active = ref.watch(activeHostProvider);
     final notifier = ref.read(relayAccountProvider.notifier);
+    final canRemove = ref.watch(relayBackendProvider) is RelayHostRemovalBackend;
     return SettingsSection(
       title: 'DSH Remote',
       footer: account.hostsFailed && hosts.isNotEmpty
@@ -935,6 +997,7 @@ class _RelayHostsSection extends ConsumerWidget {
               onTap: h.online || active == HostRef.relay(h.id)
                   ? () => onUse(HostRef.relay(h.id, name: h.name))
                   : () => onOffline(h),
+              onRemove: canRemove && !h.online && active != HostRef.relay(h.id) ? () => onRemove(h) : null,
             ),
       ],
     );
@@ -1094,11 +1157,12 @@ class _Waiting extends StatelessWidget {
 }
 
 class _RelayRow extends ConsumerWidget {
-  const _RelayRow({required this.host, required this.active, required this.onTap});
+  const _RelayRow({required this.host, required this.active, required this.onTap, this.onRemove});
 
   final RelayHost host;
   final bool active;
   final VoidCallback? onTap;
+  final VoidCallback? onRemove;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -1130,7 +1194,27 @@ class _RelayRow extends ConsumerWidget {
                 )
               : _HostState(view),
         ),
-        trailing: active ? Icon(AppIcons.selected, size: 20, color: scheme.primary) : const SizedBox(width: 20),
+        trailing: SizedBox(
+          width: 28,
+          height: 36,
+          child: Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: active
+                ? Icon(AppIcons.selected, size: 20, color: scheme.primary)
+                : onRemove != null
+                ? IconButton(
+                    key: ValueKey('remote-remove-${host.id}'),
+                    tooltip: context.l10n.remoteRemoveHost,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints.tightFor(width: 28, height: 36),
+                    visualDensity: VisualDensity.compact,
+                    color: DshColors.of(context).textTertiary,
+                    icon: const Icon(AppIcons.remove, size: 19),
+                    onPressed: onRemove,
+                  )
+                : null,
+          ),
+        ),
         chevron: false,
       ),
     );

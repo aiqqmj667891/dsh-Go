@@ -10874,6 +10874,34 @@ class L10nJa extends L10n {
   String get computerRelayTokenLabel => 'リレーアクセストークン（任意）';
 
   @override
+  String get computerScopeLanOnly => 'LAN のみ';
+
+  @override
+  String get computerScopeCrossNetwork => '外出先対応';
+
+  @override
+  String get computerScopeRelay => 'セルフホストリレー';
+
+  @override
+  String get computerPairScope => '接続範囲';
+
+  @override
+  String get computerPairLanOnlyHint =>
+      'この QR コードは同一 LAN 内専用です。モバイル回線など外出先から接続するには、PC の「デバイス」でセルフホストリレー（ログイン不要）を有効にするか、DSH Remote にログインしてください。';
+
+  @override
+  String get computerPairRelayCrossNetHint => '同一 LAN では直接接続し、外出時は自動で暗号化セルフホストリレーに切り替わります。';
+
+  @override
+  String get computerSectionLanOnlyFooter =>
+      '「LAN のみ」のパソコンはスマホと同じ Wi-Fi が必要です。外出先から接続するには PC の「デバイス」でセルフホストリレー（ログイン不要）または DSH Remote を有効にするか、右側の設定からリレー URL を追加してください。';
+
+  @override
+  String computerPairedLanOnlyNotice(String name) {
+    return '「$name」に接続しました（LAN のみ）· 外出先からの接続は PC でセルフホストリレーまたは DSH Remote を有効にしてください';
+  }
+
+  @override
   String get desktopChats => 'チャット';
 
   @override
@@ -11280,7 +11308,7 @@ class L10nJa extends L10n {
   String get desktopPhoneStep2 => 'スキャンをタップして左の QR コードを読み取ります';
 
   @override
-  String get desktopPhoneStep3 => '同じ LAN では直接接続、外出時は自動で暗号化リレーに切り替わります';
+  String get desktopPhoneStep3 => '同一 LAN ならすぐ接続。外出先からの接続は「デバイス」でセルフホストリレーまたは DSH Remote を有効にできます';
 
   @override
   String get desktopFirewallAllowed => 'LAN 着信ルールを許可しました';
@@ -11470,6 +11498,15 @@ class L10nJa extends L10n {
 
   @override
   String get desktopSshHiveUnverified => 'フィンガープリント未確認';
+
+  @override
+  String get desktopPairScopeLanOnly => 'LAN 専用 QR · 右側で「セルフホストリレー」または「DSH Remote」を有効にすると外出先からも接続可能';
+
+  @override
+  String get desktopPairScopeRelay => 'セルフホストリレー付き · 外出先からの接続に対応';
+
+  @override
+  String get desktopPairScopeLanWithRemote => 'QR は LAN 専用 · DSH Remote 経由で外出先からも接続可能';
 
   @override
   String get desktopWindowTrayHardwareRender => 'ハードウェア描画に戻して再起動';
@@ -25636,6 +25673,28 @@ class L10nJa extends L10n {
 
   @override
   String get remoteSshJoinHiveHelp => 'ホストを切り替えずにハイブからこのホストのエージェントを直接呼び出せます';
+
+  @override
+  String get remoteRemoveHost => 'ホストを削除';
+
+  @override
+  String remoteRemoveHostTitle(String name) {
+    return '「$name」を削除しますか？';
+  }
+
+  @override
+  String get remoteRemoveHostBody => 'この端末とホスト間の接続許可を解除します。アカウント内の他の端末には影響しません。再接続する場合は再度ペアリングまたはログインしてください。';
+
+  @override
+  String remoteHostRemoved(String name) {
+    return '「$name」を削除しました';
+  }
+
+  @override
+  String get remoteErrRemoveHostUnsupported => 'このサーバーはホストの直接削除にまだ対応していません。Web コンソールで管理してください。';
+
+  @override
+  String get remoteOpenConsoleShort => 'Web コンソール';
 
   @override
   String get remotePairEntry => 'QR コードでパソコンをペアリング';

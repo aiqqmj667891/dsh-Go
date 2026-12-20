@@ -154,7 +154,7 @@ class HostSheet extends ConsumerWidget {
                       return _HostRow(
                         host: HostRef.computer(c.id),
                         title: c.name,
-                        subtitle: unifiedComputerSubtitle(c, matchingRelay: matchedRelay) ?? '',
+                        subtitle: unifiedComputerSubtitle(c, matchingRelay: matchedRelay, l10n: l10n),
                         active: active == HostRef.computer(c.id),
                         relay: matchedRelay != null && matchedRelay.online ? matchedRelay : null,
                         onTap: () => pick(HostRef.computer(c.id)),

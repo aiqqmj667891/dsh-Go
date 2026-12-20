@@ -11874,6 +11874,35 @@ class L10nRu extends L10n {
   String get computerRelayTokenLabel => 'Токен доступа ретранслятора (необязательно)';
 
   @override
+  String get computerScopeLanOnly => 'Только LAN';
+
+  @override
+  String get computerScopeCrossNetwork => 'Удалённый доступ';
+
+  @override
+  String get computerScopeRelay => 'Свой ретранслятор';
+
+  @override
+  String get computerPairScope => 'Доступ';
+
+  @override
+  String get computerPairLanOnlyHint =>
+      'Этот QR-код работает только в одной локальной сети. Для доступа из других сетей включите «Свой ретранслятор» (без входа) или войдите в DSH Remote в разделе «Устройства» на компьютере.';
+
+  @override
+  String get computerPairRelayCrossNetHint =>
+      'В одной LAN подключается напрямую, а вне дома автоматически переходит на зашифрованный свой ретранслятор.';
+
+  @override
+  String get computerSectionLanOnlyFooter =>
+      'Компьютерам с пометкой «Только LAN» нужна та же сеть Wi-Fi. Для доступа извне включите «Свой ретранслятор» (без входа) или DSH Remote в «Устройствах» на компьютере либо укажите адрес ретранслятора справа.';
+
+  @override
+  String computerPairedLanOnlyNotice(String name) {
+    return 'Подключено к «$name» (только LAN) · Для доступа извне включите свой ретранслятор или DSH Remote на компьютере';
+  }
+
+  @override
   String get desktopChats => 'Чаты';
 
   @override
@@ -12311,7 +12340,8 @@ class L10nRu extends L10n {
   String get desktopPhoneStep2 => 'Нажмите «Сканировать» и наведите камеру на QR-код слева';
 
   @override
-  String get desktopPhoneStep3 => 'Прямое соединение в локальной сети и зашифрованный ретранслятор вне дома';
+  String get desktopPhoneStep3 =>
+      'Мгновенное подключение в одной LAN; для доступа извне включите свой ретранслятор или DSH Remote в «Устройствах»';
 
   @override
   String get desktopFirewallAllowed => 'Входящее правило LAN разрешено';
@@ -12507,6 +12537,16 @@ class L10nRu extends L10n {
 
   @override
   String get desktopSshHiveUnverified => 'Отпечаток не подтверждён';
+
+  @override
+  String get desktopPairScopeLanOnly =>
+      'QR только для LAN · Включите справа «Свой ретранслятор» или DSH Remote для доступа извне';
+
+  @override
+  String get desktopPairScopeRelay => 'Со своим ретранслятором · Доступ из других сетей';
+
+  @override
+  String get desktopPairScopeLanWithRemote => 'QR для LAN · Удалённый доступ работает через DSH Remote';
 
   @override
   String get desktopWindowTrayHardwareRender => 'Вернуть аппаратный рендеринг и перезапустить';
@@ -27941,6 +27981,30 @@ class L10nRu extends L10n {
 
   @override
   String get remoteSshJoinHiveHelp => 'Позволяет вызывать агентов этого хоста прямо в Улье без переключения хоста';
+
+  @override
+  String get remoteRemoveHost => 'Удалить хост';
+
+  @override
+  String remoteRemoveHostTitle(String name) {
+    return 'Удалить «$name»?';
+  }
+
+  @override
+  String get remoteRemoveHostBody =>
+      'Это отзовёт авторизацию между этим устройством и хостом, не затрагивая другие устройства аккаунта. Позже можно снова выполнить сопряжение или вход.';
+
+  @override
+  String remoteHostRemoved(String name) {
+    return 'Хост «$name» удалён';
+  }
+
+  @override
+  String get remoteErrRemoveHostUnsupported =>
+      'Этот сервер пока не поддерживает прямое удаление хостов. Управляйте ими в веб-консоли.';
+
+  @override
+  String get remoteOpenConsoleShort => 'Веб-консоль';
 
   @override
   String get remotePairEntry => 'Сопрячь компьютер по QR';

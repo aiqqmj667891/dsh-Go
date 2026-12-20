@@ -127,7 +127,7 @@
   "desktopPhoneStepsTitle": "3ステップでペアリング",
   "desktopPhoneStep1": "スマホ版 DSH Go を開き「デバイス」へ進みます",
   "desktopPhoneStep2": "スキャンをタップして左の QR コードを読み取ります",
-  "desktopPhoneStep3": "同じ LAN では直接接続、外出時は自動で暗号化リレーに切り替わります",
+  "desktopPhoneStep3": "同一 LAN ならすぐ接続。外出先からの接続は「デバイス」でセルフホストリレーまたは DSH Remote を有効にできます",
   "desktopFirewallAllowed": "LAN 着信ルールを許可しました",
   "desktopReadyCardAgents": "ローカル Agent",
   "desktopReadyCardAgentsNone": "Agent 画面からいつでも追加可能",
@@ -188,5 +188,8 @@
   "desktopSshHint": "自分のサーバーへ直接接続。リレー不要、DSH なしでも使えます",
   "desktopSshLeaveHive": "ハイブから外す",
   "desktopSshHiveEnabled": "ハイブ有効",
-  "desktopSshHiveUnverified": "フィンガープリント未確認"
+  "desktopSshHiveUnverified": "フィンガープリント未確認",
+  "desktopPairScopeLanOnly": "LAN 専用 QR · 右側で「セルフホストリレー」または「DSH Remote」を有効にすると外出先からも接続可能",
+  "desktopPairScopeRelay": "セルフホストリレー付き · 外出先からの接続に対応",
+  "desktopPairScopeLanWithRemote": "QR は LAN 専用 · DSH Remote 経由で外出先からも接続可能"
 }

@@ -36,5 +36,13 @@
   "computerPairErrRelayUnreachable": "Cannot reach this computer. Make sure it is online and the relay is reachable.",
   "computerRelayUrlLabel": "Self-hosted relay URL (optional)",
   "computerRelayUrlHelp": "Leave blank for LAN only — no sign-in, independent of DSH Remote",
-  "computerRelayTokenLabel": "Relay access token (optional)"
+  "computerRelayTokenLabel": "Relay access token (optional)",
+  "computerScopeLanOnly": "LAN only",
+  "computerScopeCrossNetwork": "Cross-network",
+  "computerScopeRelay": "Self-hosted relay",
+  "computerPairScope": "Scope",
+  "computerPairLanOnlyHint": "This QR code works on the same LAN only. For cellular or remote access, enable Self-hosted relay (no login) or sign in to DSH Remote under Devices on your computer.",
+  "computerPairRelayCrossNetHint": "Connects directly on the same LAN and switches automatically to your encrypted self-hosted relay away from home.",
+  "computerSectionLanOnlyFooter": "Computers marked LAN only need the same Wi-Fi as this phone. For remote access, enable Self-hosted relay (no login) or DSH Remote under Devices on your computer, or edit the relay URL on the right.",
+  "computerPairedLanOnlyNotice": "Connected to “{name}” (LAN only) · Enable Self-hosted relay or DSH Remote on the computer for remote access"
 }

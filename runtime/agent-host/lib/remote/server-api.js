@@ -287,7 +287,10 @@ export class RemoteServerApi {
       || null;
     let code;
     if (response.status === 429) code = 'RATE_LIMITED';
-    else if (response.status === 404 && path.startsWith('/api/v1/routing/hosts/') && !serverCode) code = 'NOT_FOUND';
+    else if (response.status === 405) code = 'METHOD_NOT_FOUND';
+    else if (response.status === 404
+      && (path.startsWith('/api/v1/routing/hosts/') || path.startsWith('/api/v1/device-memberships/'))
+      && !serverCode) code = 'NOT_FOUND';
     else code = serverCode ?? statusFallbackCode(response.status);
     const message = (typeof errObj?.message === 'string' && errObj.message)
       || (typeof decoded?.detail === 'string' && decoded.detail)
@@ -599,6 +602,13 @@ export class RemoteServerApi {
   /** `DELETE /api/v1/devices/self`. */
   async revokeSelf(deviceAccessToken) {
     await this.#request('DELETE', '/api/v1/devices/self', { bearer: deviceAccessToken });
+  }
+
+  /** `DELETE /api/v1/device-memberships/<peerDeviceId>` (device-pairing-v1 §6). */
+  async revokeMembership(deviceAccessToken, peerDeviceId) {
+    await this.#request('DELETE', `/api/v1/device-memberships/${encodeURIComponent(peerDeviceId)}`, {
+      bearer: deviceAccessToken,
+    });
   }
 
   // ── dsh-pairing-v1 Host-Side Pairing ──────────────────────────────────────

@@ -107,6 +107,8 @@ abstract class ThisComputerController extends Notifier<ThisComputer> {
 
   Future<void> remoteDisconnectHost({String? hostId}) async {}
 
+  Future<void> remoteRemoveHost(String hostId) async {}
+
   Future<void> remoteLogout() async {}
 }
 

@@ -22,7 +22,12 @@ import 'network_route.dart';
 /// [direct] (直连优先) lets connections try LAN / P2P / TURN over
 /// [peerConnector] (flutter_webrtc) before the Server's relay.
 class DshRemoteRelayBackend
-    implements RelayBackend, RelayNetworkBackend, RelayPairingBackend, RelayMultiHostBackend {
+    implements
+        RelayBackend,
+        RelayNetworkBackend,
+        RelayPairingBackend,
+        RelayMultiHostBackend,
+        RelayHostRemovalBackend {
   DshRemoteRelayBackend({
     required SecretStore secrets,
     Object? serverUrl,
@@ -166,6 +171,25 @@ class DshRemoteRelayBackend
   Future<void> forgetHost(RelayHost host) async {
     await account.forgetHost(host.id);
     approveHost(host);
+  }
+
+  @override
+  Future<void> removeHost(RelayHost host) async {
+    try {
+      await account.removeHost(host.id);
+      _hosts.remove(host.id);
+      _approved.remove(host.id);
+    } on remote.RemoteConnectException catch (e) {
+      final code = e.failure.code;
+      if (code == 'NOT_FOUND' || code == 'METHOD_NOT_FOUND') {
+        throw HostLinkError(
+          HostLinkErrorKind.unavailable,
+          appL10n.remoteErrRemoveHostUnsupported,
+          detail: '$code: ${e.failure.message}',
+        );
+      }
+      throw describe(e.failure, host.name);
+    }
   }
 
   /// Whether a first connect may pin [fingerprint] for [hostId]: only the

@@ -441,12 +441,24 @@ class _FirewallNoticeState extends ConsumerState<_FirewallNotice> {
 }
 
 /// A frosted glass pane for the pairing QR code, cohesive with [_DeviceList] and [DesktopFirstRun].
-class _PairPane extends StatelessWidget {
+class _PairPane extends ConsumerWidget {
   const _PairPane();
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n, theme = Theme.of(context);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n, theme = Theme.of(context), colors = DshColors.of(context);
+    final relay = ref.watch(thisComputerProvider.select((c) => c.gateway?.relay));
+    final remoteSignedIn = ref.watch(thisComputerProvider.select((c) => c.remoteAccount?.signedIn == true));
+    final hasRelay = relay != null && relay.enabled && (relay.url?.trim().isNotEmpty ?? false);
+    final scopeIcon = hasRelay ? AppIcons.pathRelay : AppIcons.pathLan;
+    final scopeColor = hasRelay
+        ? (relay.status == GatewayRelayStatus.connected ? colors.success : theme.colorScheme.primary)
+        : colors.textTertiary;
+    final scopeText = hasRelay
+        ? l10n.desktopPairScopeRelay
+        : remoteSignedIn
+        ? l10n.desktopPairScopeLanWithRemote
+        : l10n.desktopPairScopeLanOnly;
     return GlassSurface(
       key: const ValueKey('devices-pair-pane'),
       tier: GlassTier.card,
@@ -459,10 +471,43 @@ class _PairPane extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             l10n.desktopPairHint,
-            style: theme.textTheme.bodySmall?.copyWith(color: DshColors.of(context).textTertiary),
+            style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary),
           ),
           const SizedBox(height: 18),
           const PairCard(size: DevicesPage.pairWidth - 44),
+          const SizedBox(height: 12),
+          DecoratedBox(
+            key: const ValueKey('devices-pair-scope'),
+            decoration: ShapeDecoration(
+              color: desktopWell(context),
+              shape: Squircle.border(
+                AppShape.md,
+                side: BorderSide(color: DshSurfaces.of(context).card.hairline, width: 0.5),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 1.5),
+                    child: Icon(scopeIcon, size: 13.5, color: scopeColor),
+                  ),
+                  const SizedBox(width: 7),
+                  Expanded(
+                    child: Text(
+                      scopeText,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: hasRelay ? theme.colorScheme.onSurfaceVariant : colors.textTertiary,
+                        height: 1.4,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );
