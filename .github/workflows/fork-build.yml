@@ -95,14 +95,18 @@ jobs:
           keyPassword=$KEY_PASSWORD
           EOF
       - name: Fetch her seed
-        env:
-          GH_TOKEN: ${{ secrets.HER_SEED_TOKEN }}
+        uses: actions/checkout@v4
+        with:
+          repository: aiqqmj667891/her-seed
+          token: ${{ secrets.HER_SEED_TOKEN }}
+          path: her-seed
+      - name: Copy her seed into the APK
         run: |
           mkdir -p app/android/app/src/main/assets
-          gh api repos/aiqqmj667891/her-seed/contents/her-seed.tar.gz --jq '.content' | base64 -d > app/android/app/src/main/assets/her-seed.tar.gz
+          cp her-seed/her-seed.tar.gz app/android/app/src/main/assets/her-seed.tar.gz
           test -s app/android/app/src/main/assets/her-seed.tar.gz
       - name: Build side-by-side APK
-        run: bash tooling/build-apk.sh --side --no-star --build-name 2.1.2-her.6
+        run: bash tooling/build-apk.sh --side --no-star --build-name 2.1.2-her.7
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
