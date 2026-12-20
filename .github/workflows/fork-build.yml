@@ -36,17 +36,25 @@ jobs:
       - name: Install Android NDK
         run: |
           set -euo pipefail
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$sdk_root" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk_root" >> "$GITHUB_ENV"
           sdkmanager=$(command -v sdkmanager || true)
           if [ -z "$sdkmanager" ]; then
-            sdkmanager=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}" -name sdkmanager -type f 2>/dev/null | head -1)
+            sdkmanager=$(find "$sdk_root" -name sdkmanager -type f 2>/dev/null | head -1)
           fi
           test -n "$sdkmanager"
           set +o pipefail
-          yes | "$sdkmanager" "ndk;28.2.13676358" >/dev/null
+          yes | "$sdkmanager" --sdk_root="$sdk_root" "ndk;28.2.13676358" >/tmp/ndk-install.log 2>&1
           set -o pipefail
+          tail -20 /tmp/ndk-install.log
+          test -d "$sdk_root/ndk/28.2.13676358"
+          echo "ANDROID_NDK_HOME=$sdk_root/ndk/28.2.13676358" >> "$GITHUB_ENV"
       - name: Flutter dependencies
         working-directory: app
-        run: flutter pub get --enforce-lockfile
+        run: |
+          flutter pub get --enforce-lockfile
+          printf 'sdk.dir=%s\nflutter.sdk=%s\n' "${ANDROID_HOME:-/usr/local/lib/android/sdk}" "$FLUTTER_ROOT" > android/local.properties
       - name: Reuse the official Android runtime
         run: |
           set -euo pipefail
