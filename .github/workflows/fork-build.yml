@@ -1,4 +1,4 @@
-name: Fork Side APK
+name: Her APK
 
 on:
   workflow_dispatch:
@@ -15,9 +15,14 @@ jobs:
       NODE_VERSION: 24.22.3
       GRADLE_VERSION: 9.3.1
       DSH_MAVEN_MIRRORS: "0"
+      DSH_HER_BUILD: "1"
       GRADLE_OPTS: -Xmx3g -Dorg.gradle.daemon=false
     steps:
       - uses: actions/checkout@v4
+      - name: Install Pillow
+        run: python3 -m pip install --quiet pillow
+      - name: Apply her branding
+        run: python3 tooling/apply-her-branding.py
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -87,9 +92,9 @@ jobs:
           keyPassword=$KEY_PASSWORD
           EOF
       - name: Build side-by-side APK
-        run: bash tooling/build-apk.sh --side --no-companion --no-star --build-name 2.1.2-fork.1
+        run: bash tooling/build-apk.sh --side --no-companion --no-star --build-name 2.1.2-her.1
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: dsh-go-fork-side
+          name: dsh-go-her
           path: app/build/app/outputs/flutter-apk/*.apk
