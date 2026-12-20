@@ -35,8 +35,18 @@ jobs:
       - name: Flutter dependencies
         working-directory: app
         run: flutter pub get --enforce-lockfile
-      - name: Build Android runtime
-        run: bash runtime/build-runtime.sh arm64-v8a
+      - name: Reuse the official Android runtime
+        run: |
+          set -euo pipefail
+          curl -L --retry 3 --retry-delay 5 \
+            -o /tmp/official-dsh-go.apk \
+            https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.2/dsh-go-2.1.2-arm64.apk
+          mkdir -p runtime/out/arm64-v8a/assets runtime/out/arm64-v8a/jniLibs/arm64-v8a
+          unzip -q /tmp/official-dsh-go.apk 'assets/runtime/*' -d runtime/out/arm64-v8a
+          unzip -q /tmp/official-dsh-go.apk 'lib/arm64-v8a/*' -d /tmp/official-libs
+          for f in libproot.so libproot-loader.so libtalloc.so libandroid-shmem.so; do
+            cp "/tmp/official-libs/lib/arm64-v8a/$f" runtime/out/arm64-v8a/jniLibs/arm64-v8a/
+          done
       - name: Build debug APK
         run: bash tooling/build-apk.sh --debug --no-companion --no-star --build-name 2.1.2-fork.1
       - name: Upload APK
