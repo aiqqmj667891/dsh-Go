@@ -123,6 +123,7 @@ class _RemoteScreenState extends ConsumerState<RemoteScreen> {
       ?..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
+          persist: false,
           content: Text(account.hostsFailed ? l10n.remoteErrRefreshHosts : l10n.remoteHostOfflineHint(host.name)),
           action: canRemove
               ? SnackBarAction(label: l10n.remoteRemoveHost, onPressed: () => unawaited(_removeRelayHost(now)))
@@ -165,6 +166,7 @@ class _RemoteScreenState extends ConsumerState<RemoteScreen> {
         ?..hideCurrentSnackBar()
         ..showSnackBar(
           SnackBar(
+            persist: false,
             content: Text(error.message),
             action: error.kind == HostLinkErrorKind.unavailable
                 ? SnackBarAction(label: l10n.remoteOpenConsoleShort, onPressed: _openConsole)
