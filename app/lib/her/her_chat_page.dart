@@ -29,11 +29,14 @@ class _HerChatPageState extends ConsumerState<HerChatPage> {
   String? _error;
   bool _starting = false;
   bool _attempted = false;
+  int _attempts = 0;
+  Timer? _retry;
   bool _ready = false;
   int _lastCount = -1;
 
   @override
   void dispose() {
+    _retry?.cancel();
     _watch?.cancel();
     _input.dispose();
     _scroll.dispose();
@@ -45,9 +48,11 @@ class _HerChatPageState extends ConsumerState<HerChatPage> {
     _starting = true;
     try {
       final guest = await GuestFs.local();
-      if (guest == null) throw StateError('本机运行时还没准备好');
-      final file = guest.file('/root/.dsh-perch/home.json');
-      if (!file.existsSync()) throw StateError('还没找到她：dsh-perch 还没有初始化');
+      final file = guest?.file('/root/.dsh-perch/home.json');
+      if (file == null || !file.existsSync()) {
+        _retryStart();
+        return;
+      }
       final decoded = jsonDecode(file.readAsStringSync());
       if (decoded is! Map) throw StateError('她的会话文件损坏了');
       final sessionId = decoded['sessionId'];
@@ -76,6 +81,23 @@ class _HerChatPageState extends ConsumerState<HerChatPage> {
       _starting = false;
       if (mounted) setState(() {});
     }
+  }
+
+  void _retryStart() {
+    if (_retry != null) return;
+    _attempts++;
+    if (_attempts >= 20) {
+      if (mounted) setState(() => _error = '还没找到她：dsh-perch 还没有初始化');
+      return;
+    }
+    _retry = Timer(const Duration(seconds: 2), () {
+      _retry = null;
+      if (!mounted) return;
+      setState(() {
+        _attempted = false;
+        _error = null;
+      });
+    });
   }
 
   void _scrollToBottom() {
