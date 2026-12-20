@@ -106,8 +106,6 @@ class _HerChatPageState extends ConsumerState<HerChatPage> {
         if (mounted) _start(connection.client);
       });
     }
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final items = _transcript.items;
 
     return PopScope(
