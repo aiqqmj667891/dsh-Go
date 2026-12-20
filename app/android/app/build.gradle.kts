@@ -24,9 +24,12 @@ val hasWholeReleaseKey = listOf("storeFile", "keyAlias").all { !keyProps.getProp
 // - `--run`  (DSH_RUN_BUILD=1): public preview track (.run, "DSH Run", own icon tint & update feed).
 // Both install next to the released app with the same signing key.
 val sideBuild = providers.environmentVariable("DSH_SIDE_BUILD").orNull == "1"
+val herBuild = providers.environmentVariable("DSH_HER_BUILD").orNull == "1"
 val runBuild = providers.environmentVariable("DSH_RUN_BUILD").orNull == "1"
 check(!(sideBuild && runBuild)) { "DSH_SIDE_BUILD and DSH_RUN_BUILD cannot both be 1" }
+check(!(herBuild && runBuild)) { "DSH_HER_BUILD and DSH_RUN_BUILD cannot both be 1" }
 val variantSuffix = when {
+    herBuild -> ".her"
     runBuild -> ".run"
     sideBuild -> ".test"
     else -> ""
@@ -122,6 +125,7 @@ android {
         applicationId = "io.github.ccch1mneyyy.dsh_app"
         if (variantSuffix.isNotEmpty()) applicationIdSuffix = variantSuffix
         manifestPlaceholders["appLabel"] = when {
+            herBuild -> "她"
             runBuild -> "DSH Run"
             sideBuild -> "DSH Go 测试"
             else -> "DSH Go"
