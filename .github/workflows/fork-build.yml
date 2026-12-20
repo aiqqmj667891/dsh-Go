@@ -1,0 +1,46 @@
+name: Fork Debug APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      FLUTTER_VERSION: 3.47.7
+      NODE_VERSION: 24.22.3
+      GRADLE_VERSION: 9.3.1
+      DSH_MAVEN_MIRRORS: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: ${{ env.GRADLE_VERSION }}
+      - name: Flutter dependencies
+        working-directory: app
+        run: flutter pub get --enforce-lockfile
+      - name: Build Android runtime
+        run: bash runtime/build-runtime.sh arm64-v8a
+      - name: Build debug APK
+        run: bash tooling/build-apk.sh --debug --no-companion --no-star --build-name 2.1.2-fork.1
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsh-go-fork-debug
+          path: app/build/app/outputs/flutter-apk/*.apk
