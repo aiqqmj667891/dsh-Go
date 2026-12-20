@@ -41,7 +41,9 @@ jobs:
             sdkmanager=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}" -name sdkmanager -type f 2>/dev/null | head -1)
           fi
           test -n "$sdkmanager"
+          set +o pipefail
           yes | "$sdkmanager" "ndk;28.2.13676358" >/dev/null
+          set -o pipefail
       - name: Flutter dependencies
         working-directory: app
         run: flutter pub get --enforce-lockfile
