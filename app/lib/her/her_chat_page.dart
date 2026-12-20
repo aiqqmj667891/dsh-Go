@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../share_code/guest_fs.dart';
 import '../state/connection_state.dart';
+import '../ui/settings/settings_screen.dart';
 
 /// The dedicated "her" chat. It opens the session that dsh-perch owns and
 /// talks to it through the ordinary DSH prompt path, so the companion room's
@@ -141,12 +142,21 @@ class _HerChatPageState extends ConsumerState<HerChatPage> {
                 padding: const EdgeInsets.fromLTRB(20, 18, 20, 10),
                 child: Row(
                   children: [
-                    ClipOval(
-                      child: Image.asset(
-                        'assets/her/her.png',
-                        width: 48,
-                        height: 48,
-                        fit: BoxFit.cover,
+                    GestureDetector(
+                      onLongPress: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const SettingsScreen(),
+                          ),
+                        );
+                      },
+                      child: ClipOval(
+                        child: Image.asset(
+                          'assets/her/her.png',
+                          width: 48,
+                          height: 48,
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 12),
