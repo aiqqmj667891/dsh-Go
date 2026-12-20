@@ -28,6 +28,7 @@ class _HerChatPageState extends ConsumerState<HerChatPage> {
   String? _sessionId;
   String? _error;
   bool _starting = false;
+  bool _attempted = false;
   bool _ready = false;
   int _lastCount = -1;
 
@@ -99,7 +100,8 @@ class _HerChatPageState extends ConsumerState<HerChatPage> {
   @override
   Widget build(BuildContext context) {
     final connection = ref.watch(activeConnectionProvider).value;
-    if (connection != null && _client == null) {
+    if (connection != null && _client == null && !_attempted) {
+      _attempted = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _start(connection.client);
       });
@@ -119,10 +121,13 @@ class _HerChatPageState extends ConsumerState<HerChatPage> {
                 padding: const EdgeInsets.fromLTRB(20, 18, 20, 10),
                 child: Row(
                   children: [
-                    CircleAvatar(
-                      radius: 24,
-                      backgroundColor: colors.primary.withValues(alpha: 0.22),
-                      child: Icon(Icons.favorite, color: colors.primary, size: 24),
+                    ClipOval(
+                      child: Image.asset(
+                        'assets/her/her.png',
+                        width: 48,
+                        height: 48,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
