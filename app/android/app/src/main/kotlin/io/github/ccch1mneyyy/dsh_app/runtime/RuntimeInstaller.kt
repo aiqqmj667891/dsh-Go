@@ -67,7 +67,10 @@ class RuntimeInstaller(
         // Recovery already installed this payload. A same-version repair without a journal still extracts.
         if (recoveredVersion == manifest.runtimeVersion) return
         if (resumeRootfsInstall(baseDir, manifest.runtimeVersion, manifest.abi, manifest.raw,
-                keepDir, dropKept, sync)) return
+                keepDir, dropKept, sync)) {
+            HerSeed.install(context, rootfs)
+            return
+        }
         val archives = manifest.archivesForInstall(Files.exists(rootfs.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS))
         checkFreeSpace(archives)
         staging.mkdirs()
@@ -129,6 +132,8 @@ class RuntimeInstaller(
             activateRuntimeUpdate(baseDir, manifest.runtimeVersion, manifest.abi, manifest.raw,
                 keepDir, dropKept, sync = { timed("sync") { sync() } }, onLog = onLog)
         }
+        // A fresh runtime gets her room; an existing room is left alone.
+        HerSeed.install(context, rootfs)
     }
 
     private inline fun <T> timed(phase: String, block: () -> T): T {
