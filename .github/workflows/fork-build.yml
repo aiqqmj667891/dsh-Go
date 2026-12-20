@@ -72,6 +72,9 @@ jobs:
           for f in libproot.so libproot-loader.so libtalloc.so libandroid-shmem.so; do
             cp "/tmp/official-libs/lib/arm64-v8a/$f" runtime/out/arm64-v8a/jniLibs/arm64-v8a/
           done
+          mkdir -p app/assets/companion
+          unzip -p /tmp/official-dsh-go.apk 'assets/flutter_assets/assets/companion/whale-girl.zip' > app/assets/companion/whale-girl.zip
+          ls -l app/assets/companion/whale-girl.zip
       - name: Materialize fork signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.FORK_KEYSTORE_BASE64 }}
@@ -92,7 +95,7 @@ jobs:
           keyPassword=$KEY_PASSWORD
           EOF
       - name: Build side-by-side APK
-        run: bash tooling/build-apk.sh --side --no-companion --no-star --build-name 2.1.2-her.1
+        run: bash tooling/build-apk.sh --side --no-star --build-name 2.1.2-her.2
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
