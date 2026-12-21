@@ -101,6 +101,14 @@ class _HerChatPageState extends ConsumerState<HerChatPage> {
     });
   }
 
+  String _clientTimeZone() {
+    // The Host accepts UTC or an IANA Area/Location name; Android's
+    // timeZoneName ("CST") is not one. The owner's phone is in China.
+    final offset = DateTime.now().timeZoneOffset;
+    if (offset == const Duration(hours: 8)) return 'Asia/Shanghai';
+    return 'UTC';
+  }
+
   void _scrollToBottom() {
     if (!_scroll.hasClients) return;
     _scroll.jumpTo(_scroll.position.maxScrollExtent);
@@ -112,9 +120,9 @@ class _HerChatPageState extends ConsumerState<HerChatPage> {
     final sessionId = _sessionId;
     if (text.isEmpty || client == null || sessionId == null) return;
     _input.clear();
-    final zone = DateTime.now().timeZoneName.trim();
+    if (_error != null) setState(() => _error = null);
     try {
-      await client.prompt(sessionId, text, timeZone: zone.isEmpty ? 'UTC' : zone);
+      await client.prompt(sessionId, text, timeZone: _clientTimeZone());
     } on Object catch (error) {
       if (mounted) setState(() => _error = '$error');
     }
